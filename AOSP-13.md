@@ -94,6 +94,7 @@ During the boot of unpatched tree, you may get stuck on Android logo. For me it 
 01-01 00:07:31.381     0     0 I init    : SVC_EXEC service 'exec 111 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 5848 (uid 1000 gid 1000+0 context default) started; waiting...
 01-01 00:07:31.383  5848  5848 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
 01-01 00:07:31.383  5848  5848 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.```
+```
 
 </details>
 
