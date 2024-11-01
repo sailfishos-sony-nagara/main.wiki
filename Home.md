@@ -1,3 +1,3 @@
 # Notes regarding Nagara porting to SFOS
 
-Nothing to see here yet
+See the list of pages in Wiki for notes
