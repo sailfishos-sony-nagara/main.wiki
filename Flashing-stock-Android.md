@@ -1,5 +1,3 @@
-# Flashing stock Android
-
 To avoid hard-bricking the device while flashing the phone, we need to
 make sure that the latest version is on the both slots. Otherwise,
 hard bricking can happen as in 
