@@ -1,5 +1,3 @@
-# Extracting data from stock ROM
-
 As described below, it is simple to extract needed from the stock ROM by using firmware images downloaded by XperiFirm. 
 
 To extract the data, you would need:
