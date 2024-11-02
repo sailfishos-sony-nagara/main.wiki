@@ -78,5 +78,6 @@ img2simg aosp-14/SW_binaries.raw aosp-14/SW_binaries.patched.img
 
 * Wipe data
 
-Now it should boot into AOSP14
+Now it should boot into AOSP14.
+
 Issue to follow: https://github.com/sonyxperiadev/bug_tracker/issues/848
