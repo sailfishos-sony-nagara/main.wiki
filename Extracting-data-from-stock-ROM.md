@@ -17,3 +17,30 @@ To examine content of `sin`-files:
    lpunpack super_X-FLASH-ALL-6348.img super
    sudo mount -o ro super/vendor_a.img explore
    ```
+
+Extracting examples below are written assuming that `unsin` tool has been applied already and you have raw image file for that partition.
+
+## Extracting boot
+
+Ramdisk and kernel can be extracted from boot image. For that, use AOSP sources (`$AOSP` in the commands below):
+
+```
+mkdir boot
+cd boot
+$AOSP/system/tools/mkbootimg/unpack_bootimg.py --boot_img ../ROM/boot_X-FLASH-ALL-6348.img --out .
+mv ramdisk ramdisk.lz4
+mkdir rdisk
+cd rdisk
+lz4cat ../ramdisk.lz4| cpio -i
+```
+
+## Extracting DTBO
+
+```
+# activate your python venv
+pip install extract-dtb
+mkdir dtbo-extracted
+cd dtbo-extracted
+extract-dtb -o . ../ROM/dtbo_X-FLASH-ALL-6348.img
+for file in *.dtb; do; dtc -I dtb -O dts -o "${file%.dtb}.dts" "$file"; done
+```
