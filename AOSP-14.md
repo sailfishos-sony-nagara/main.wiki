@@ -6,14 +6,6 @@ At this moment, building AOSP 14 requires some patches. But you can get to booti
 
 * Apply the following patches (easiest is to add new remote in corresponding git repos and checkout the remote branches accordingly):
   * `device/sony/common/`: https://github.com/sonyxperiadev/device-sony-common/pull/927
-  * `At this moment, building AOSP 14 requires some patches. But you can get to booting AOSP14.
-
-* Use android-14_r67 branch. That means `repo init` as well as local_manifests have to be on that branch
-
-* As usual: `repo sync -c -j8 && ./repo_update.sh` . Make sure that all is synced and and checked out
-
-* Apply the following patches (easiest is to add new remote in corresponding git repos and checkout the remote branches accordingly):
-  * `device/sony/common/`: https://github.com/sonyxperiadev/device-sony-common/pull/927
   * `vendor/oss/timekeep`: https://github.com/sonyxperiadev/timekeep/pull/29
   * `device/sony/nagara`: https://github.com/sonyxperiadev/device-sony-nagara/pull/25
 
