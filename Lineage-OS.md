@@ -28,4 +28,4 @@ Tracked using lineage.dependencies and includes in BoardConfig.mk
 
 * Kernel and modules: [Open source archives](https://developer.sony.com/open-source/aosp-on-xperia-open-devices/downloads/open-source-archives) ; For codes see copyleft dts repo above
 
-We can get missing information from sotck ROM. See [Extracting-data-from-stock-ROM](Extracting-data-from-stock-ROM).
+We can get missing information from stock ROM. See [Extracting-data-from-stock-ROM](Extracting-data-from-stock-ROM).
