@@ -7,7 +7,7 @@ First, under your `android/` checkout (say, AOSP14 r67 today), you can
 - `hybris/busybox` (master)
 - `hybris/hybris-boot` (master)
 - `hybris/mer-kernel-check` (master)
-- `hybris-patches` (branch: hybris-sony-aosp-14)
+- ~~`hybris-patches` (branch: hybris-sony-aosp-14)~~ actually not needed now
 - `external/libhybris` from https://github.com/mer-hybris/libhybris.git
   - enter that folder and issue
   - ```git submodule init && git submodule update```
@@ -29,9 +29,11 @@ First, under your `android/` checkout (say, AOSP14 r67 today), you can
 
 5. Flash, boot, flash AOSP back, grab logs:
 - Enter fastboot and issue `fastboot flash boot hybris-boot.img`
-- While the system starts booting you can already issue the next command to revert `fastboot flash boot boot.img`
-- Before the 60 seconds pass, keep pressing the Volume-Up button.
+- Select "Reboot system now" and start a "wall clock"
+- While the system starts booting you can already issue the next command to revert to AOSP: `fastboot flash boot boot.img`
+- Before the 60 seconds pass, start pressing the Volume-Up button.
 - On reboot, the Volume-up button enters fastboot and the old AOSP boot is flashed
-- Issue `fastboot reboot fastboot`. You might want to issue that **twice** in case the first time it errors out.
-- From Fastbootd, enter recovery. mount `/data` and see if it has `init.log`
+- ~~Issue `fastboot reboot fastboot`. You might want to issue that **twice** in case the first time it errors out.~~
+- Issue `fastboot reboot recovery`
+- `adb shell` (`adb root` first if needed). Mount `/data` and see if it has `init.log`
 
