@@ -32,6 +32,6 @@ First, under your `android/` checkout (say, AOSP14 r67 today), you can
 - While the system starts booting you can already issue the next command to revert `fastboot flash boot boot.img`
 - Before the 60 seconds pass, keep pressing the Volume-Up button.
 - On reboot, the Volume-up button enters fastboot and the old AOSP boot is flashed
-- Issue `fastboot reboot fastboot`. From Fastbootd, enter recovery. 
-- mount `/data` and see if it has `init.log`
+- Issue `fastboot reboot fastboot`. You might want to issue that **twice** in case the first time it errors out.
+- From Fastbootd, enter recovery. mount `/data` and see if it has `init.log`
 
