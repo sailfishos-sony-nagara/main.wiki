@@ -1,13 +1,8 @@
-At this moment, building AOSP 14 requires some patches. But you can get to booting AOSP14. This is based on https://github.com/sonyxperiadev/bug_tracker/issues/848#issuecomment-2452872921
+At this moment, building AOSP 14 and booting would require patching one binary. But the building and booting otherwise may not require any patches:
 
 * Use android-14_r67 branch. That means `repo init` as well as local_manifests have to be on that branch
 
 * As usual: `repo sync -c -j8 && ./repo_update.sh` . Make sure that all is synced and and checked out
-
-* Apply the following patches (easiest is to add new remote in corresponding git repos and checkout the remote branches accordingly):
-  * `device/sony/common/`: https://github.com/sonyxperiadev/device-sony-common/pull/927
-  * `vendor/oss/timekeep`: https://github.com/sonyxperiadev/timekeep/pull/29
-  * `device/sony/nagara`: https://github.com/sonyxperiadev/device-sony-nagara/pull/25
 
 * Avoid starting FPC (`vendor/oss/fingerprint`):
 ```diff
@@ -32,7 +27,7 @@ index 1669dd1..075d1fd 100644
 +#    group system input uhid
 ```
 
-* Patch `device/sony/common/hardware/health` (issue https://github.com/sonyxperiadev/bug_tracker/issues/850):
+* Patch `device/sony/common/hardware/health` (issue https://github.com/sonyxperiadev/bug_tracker/issues/850, not clear if needed):
 ```diff
 diff --git a/hardware/health/CycleCountBackupRestore.cpp b/hardware/health/CycleCountBackupRestore.cpp
 index 2207f60..cd305c6 100644
