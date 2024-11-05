@@ -32,7 +32,7 @@ index 1669dd1..075d1fd 100644
 +#    group system input uhid
 ```
 
-* Patch `device/sony/common/hardware/health`:
+* Patch `device/sony/common/hardware/health` (issue https://github.com/sonyxperiadev/bug_tracker/issues/850):
 ```diff
 diff --git a/hardware/health/CycleCountBackupRestore.cpp b/hardware/health/CycleCountBackupRestore.cpp
 index 2207f60..cd305c6 100644
@@ -71,24 +71,3 @@ img2simg aosp-14/SW_binaries.raw aosp-14/SW_binaries.patched.img
 * Wipe data
 
 Now it should boot into AOSP14.
-
-Issue to follow: https://github.com/sonyxperiadev/bug_tracker/issues/848
-
-## Current tests
-
-* Enabling QTI camera provider as in https://github.com/sonyxperiadev/device-sony-yodo/pull/14 . In `device/sony/nagara`:
-```diff
-diff --git a/platform.mk b/platform.mk
-index 71cbca0..98b7f50 100644
---- a/platform.mk
-+++ b/platform.mk
-@@ -369,7 +369,7 @@ PRODUCT_PACKAGES += \
- PRODUCT_COPY_FILES += \
- 
- # CAMERA
--TARGET_USES_64BIT_CAMERA := true
-+TARGET_USES_QTI_CAMERA := true
- 
- # Look for camera.qcom.so instead of camera.$(BOARD_TARGET_PLATFORM).so
- PRODUCT_PROPERTY_OVERRIDES += \
-```
