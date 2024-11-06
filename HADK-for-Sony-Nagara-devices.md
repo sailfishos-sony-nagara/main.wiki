@@ -1,0 +1,53 @@
+This is based on https://docs.sailfishos.org/Develop/HW_Adaptation/Sailfish_X_Xperia_Android_13_Build_and_Flash and adjusted for Nagara platform.
+
+## .hadk.env
+
+```bash
+# device-specific section
+export DEVICE=xqct54
+export HABUILD_DEVICE=pdx223
+
+export PLATFORM_SDK_ROOT="$HOME/nagara/mer"
+export ANDROID_ROOT="$HOME/nagara/hadk"
+
+export VENDOR=sony
+export FAMILY=nagara
+export ANDROID_VERSION_MAJOR=14
+export HAVERSION="sony-aosp-"$ANDROID_VERSION_MAJOR
+
+export PORT_ARCH="aarch64"
+
+alias sfossdk=$PLATFORM_SDK_ROOT/sdks/sfossdk/sdk-chroot
+
+if [[ $SAILFISH_SDK ]]; then
+   PS1='PlatformSDK $HABUILD_DEVICE/$DEVICE \W \$ '
+   PROMPT_COMMAND='printf "\033kPlatformSDK $HABUILD_DEVICE/$DEVICE\033\\" "${USER}" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"'
+fi
+```
+
+## Setting up an Android Build Environment
+
+You could follow Chapter 4 from HADK or use some alternative environment. One option is to use Podman and docker configuration in https://github.com/sailfishos-sony-nagara/main repository. 
+
+To use Podman with the included Dockerfile, proceed as follows:
+- change to `android-build` subfolder of `main` repository
+- rename `.gitconfig.template` to `.gitconfig` and fill-in information
+- build the image: `podman build --no-cache -t android-env .`
+
+After that, you can enter the environment with
+```
+podman run --rm -it -v `pwd`:/android android-env:latest
+```
+
+inside your `$ANDROID_ROOT` folder. If using this environment, `$ANDROID_ROOT` will be set to `/android`.
+
+## Setting up sources
+
+```
+HABUILD_SDK $
+
+cd $ANDROID_ROOT
+git clone -b main --recurse-submodules https://github.com/sailfishos-sony-nagara/droid-hal-sony-nagara
+repo init -u https://github.com/mer-hybris/android.git -b $HAVERSION -m tagged-localbuild.xml
+
+```
