@@ -39,7 +39,24 @@ After that, you can enter the environment with
 podman run --rm -it -v `pwd`:/android android-env:latest
 ```
 
-inside your `$ANDROID_ROOT` folder. If using this environment, `$ANDROID_ROOT` will be set to `/android`.
+inside your `$ANDROID_ROOT` folder. If using this environment, `$ANDROID_ROOT` will be set to `/android`. To pass 
+HADK related environment variables to podman, write a script or run something like
+```
+podman run --rm -it \
+  -v $ANDROID_ROOT:/android \
+  -v $ANDROID_ROOT-userconfig:/root \
+  -e DEVICE=$DEVICE -e HABUILD_DEVICE=$HABUILD_DEVICE \
+  -e PS1='Android $HABUILD_DEVICE/$DEVICE \W \$ ' \
+  -e VENDOR=$VENDOR \
+  -e FAMILY=$FAMILY \
+  -e ANDROID_VERSION_MAJOR=$ANDROID_VERSION_MAJOR \
+  -e HAVERSION=$HAVERSION \
+  -e PORT_ARCH=$PORT_ARCH \
+  android-env:latest
+```
+Above, folder `$ANDROID_ROOT-userconfig` should be available and it would keep your last command history. Its also a folder
+that would have to have then your `.gitconfig`.
+
 
 ## Setting up sources
 
@@ -48,6 +65,16 @@ HABUILD_SDK $
 
 cd $ANDROID_ROOT
 git clone -b main --recurse-submodules https://github.com/sailfishos-sony-nagara/droid-hal-sony-nagara .
+# To save space, you can add "--depth=1 -c" flags to repo init
 repo init -u https://github.com/mer-hybris/android.git -b $HAVERSION -m tagged-localbuild.xml
+# Adjust -j8 to bandwidth capabilities
+repo sync -j8
+```
 
+For patches:
+```
+git clone --recurse-submodules https://github.com/mer-hybris/droid-src-sony droid-src
+ln -s droid-src/patches
+droid-src/apply-patches.sh --mb
+./setup-sources.sh --mb
 ```
