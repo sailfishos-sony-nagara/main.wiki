@@ -35,13 +35,13 @@ To use Podman with the included Dockerfile, proceed as follows:
 - build the image: `podman build --no-cache -t android-env .`
 
 After that, you can enter the environment with
-```
+```bash
 podman run --rm -it -v `pwd`:/android android-env:latest
 ```
 
 inside your `$ANDROID_ROOT` folder. If using this environment, `$ANDROID_ROOT` will be set to `/android`. To pass 
 HADK related environment variables to podman, write a script or run something like
-```
+```bash
 podman run --rm -it \
   -v $ANDROID_ROOT:/android \
   -v $ANDROID_ROOT-userconfig:/root \
@@ -60,7 +60,7 @@ that would have to have then your `.gitconfig`.
 
 ## Setting up sources
 
-```
+```bash
 HABUILD_SDK $
 
 cd $ANDROID_ROOT
@@ -72,7 +72,7 @@ repo sync -j8
 ```
 
 For patches, same as in the official SFOS build instructions:
-```
+```bash
 HABUILD_SDK $
 
 ## if have to reset pulled sources
