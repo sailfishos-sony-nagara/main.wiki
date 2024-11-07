@@ -71,8 +71,13 @@ repo init -u https://github.com/mer-hybris/android.git -b $HAVERSION -m tagged-l
 repo sync -j8
 ```
 
-For patches:
+For patches, same as in the official SFOS build instructions:
 ```
+HABUILD_SDK $
+
+## if have to reset pulled sources
+# repo sync -l
+
 git clone --recurse-submodules https://github.com/mer-hybris/droid-src-sony droid-src
 ln -s droid-src/patches
 droid-src/apply-patches.sh --mb
