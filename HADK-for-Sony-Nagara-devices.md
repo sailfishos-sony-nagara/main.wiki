@@ -47,7 +47,7 @@ inside your `$ANDROID_ROOT` folder. If using this environment, `$ANDROID_ROOT` w
 HABUILD_SDK $
 
 cd $ANDROID_ROOT
-git clone -b main --recurse-submodules https://github.com/sailfishos-sony-nagara/droid-hal-sony-nagara
+git clone -b main --recurse-submodules https://github.com/sailfishos-sony-nagara/droid-hal-sony-nagara .
 repo init -u https://github.com/mer-hybris/android.git -b $HAVERSION -m tagged-localbuild.xml
 
 ```
