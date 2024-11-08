@@ -78,7 +78,8 @@ HABUILD_SDK $
 ## if have to reset pulled sources
 # repo sync -l
 
-git clone --recurse-submodules https://github.com/mer-hybris/droid-src-sony droid-src
+# check if there is a separate branch for used aosp version
+git clone --recurse-submodules https://github.com/mer-hybris/droid-src-sony -b hybris-sony-aosp-14 droid-src
 ln -s droid-src/patches
 droid-src/apply-patches.sh --mb
 ./setup-sources.sh --mb
