@@ -124,5 +124,8 @@ cd -
 
 # build hybris-hal only and package it to avoid mixing with other services
 make -j$(nproc --all) hybris-hal
-
 ```
+
+Current build errors:
+- ... error: vendor/qcom/opensource/wlan/wcnss-service: MODULE.TARGET.EXECUTABLES.wcnss_service already defined...
+  - Solution: `rm -rf vendor/qcom/opensource/wlan` - it seems it will be removed in r67
