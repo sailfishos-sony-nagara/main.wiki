@@ -135,11 +135,50 @@ Current build errors:
 
 ## Setup SB2
 
-Go through chapter 6 of the HADK document. To create tooling and target:
+Go through chapter 6 of the HADK document. To create tooling and target, in Platform SDK:
 
 ```bash
 PLATFORM_SDK $
 
 sdk-assistant create SailfishOS-4.6.0.13 https://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.6.0.13-Sailfish_SDK_Tooling-i486.tar.7z
 sdk-assistant create $VENDOR-$DEVICE-$PORT_ARCH https://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.6.0.13-Sailfish_SDK_Target-aarch64.tar.7z
+```
+
+## Build HAL packages
+
+In PLATFORM_SDK:
+
+```bash
+PLATFORM_SDK $
+
+cd $ANDROID_ROOT
+
+# check that packages are installed and env is OK
+sudo zypper ref
+sudo zypper in kmod pigz atruncate android-tools
+sdk-foreach-su -ly ssu re
+
+rpm/dhd/helpers/build_packages.sh --droid-hal
+```
+
+## Build Droidmedia
+
+In PLATFORM_SDK:
+
+```bash
+PLATFORM_SDK $
+
+cd $ANDROID_ROOT
+
+# droidmedia
+DROIDMEDIA_VERSION=$(git --git-dir external/droidmedia/.git describe --tags | sed -r "s/\-/\+/g")
+rpm/dhd/helpers/pack_source_droidmedia-localbuild.sh $DROIDMEDIA_VERSION
+mkdir -p hybris/mw/droidmedia-localbuild/rpm
+(cd hybris/mw/droidmedia-localbuild; git init; git commit --allow-empty -m "initial")
+cp rpm/dhd/helpers/droidmedia-localbuild.spec hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+sed -ie "s/0.0.0/$DROIDMEDIA_VERSION/" hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+sed -ie "s/@PORT_ARCH@/$PORT_ARCH/" hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+sed -ie "s/@DEVICE@/$HABUILD_DEVICE/" hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+mv hybris/mw/droidmedia-$DROIDMEDIA_VERSION.tgz hybris/mw/droidmedia-localbuild
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
 ```
