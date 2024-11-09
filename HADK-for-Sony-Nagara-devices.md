@@ -101,7 +101,7 @@ source build/envsetup.sh
 export USE_CCACHE=1
 lunch aosp_$DEVICE-user
 cd kernel/sony/msm-5.15/common-kernel
-./build-kernels-clang.sh -d $HABUILD_DEVICE -O $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/obj/kernel
+./build-kernels-clang.sh -d $HABUILD_DEVICE -O $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/obj/kernel || echo ERROR: kernel build failed, please inspect the log file
 cd -
 
 # FIXME after changes in Sony kernel will be merged
