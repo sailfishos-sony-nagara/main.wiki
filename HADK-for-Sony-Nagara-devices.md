@@ -132,3 +132,14 @@ make -j$(nproc --all) hybris-hal droidmedia
 Current build errors:
 - ... error: vendor/qcom/opensource/wlan/wcnss-service: MODULE.TARGET.EXECUTABLES.wcnss_service already defined...
   - Solution: `rm -rf vendor/qcom/opensource/wlan` - it seems it will be removed in r67
+
+## Setup SB2
+
+Go through chapter 6 of the HADK document. To create tooling and target:
+
+```bash
+PLATFORM_SDK $
+
+sdk-assistant create SailfishOS-4.6.0.13 https://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.6.0.13-Sailfish_SDK_Tooling-i486.tar.7z
+sdk-assistant create $VENDOR-$DEVICE-$PORT_ARCH https://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.6.0.13-Sailfish_SDK_Target-aarch64.tar.7z
+```
