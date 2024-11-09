@@ -107,9 +107,12 @@ cd kernel/sony/msm-5.15/common-kernel
 ./build-kernels-clang.sh -p $FAMILY -O $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/obj/kernel || echo ERROR: kernel build failed, please inspect the log file
 cd -
 
+# check kernel
+hybris/mer-kernel-check/mer_verify_kernel_config out/target/product/$HABUILD_DEVICE/obj/kernel/.config
+
 # FIXME after changes in Sony kernel will be merged
 cd kernel/sony/msm-5.15/common-kernel
-cp dtbo-$HABUILD_DEVICE.img $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/dtbo.img
+cp $FAMILY/dtbo-$HABUILD_DEVICE.img $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/dtbo.img
 cd -
 
 # build hybris-hal only and package it to avoid mixing with other services
