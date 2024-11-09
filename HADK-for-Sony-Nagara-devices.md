@@ -25,7 +25,7 @@ if [[ $SAILFISH_SDK ]]; then
 fi
 ```
 
-The `$HOME/nagara/mer` path is where you will install the platform SDK by `sudo tar --numeric-owner -p -C ~/nagara/mer -xjf Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2` as linked from HADK §4.2
+The `$HOME/nagara/mer` path is where you will install the platform SDK by `sudo tar --numeric-owner -p -C ~/nagara/mer/sdks/sfossdk/ -xjf Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2` as linked from HADK §4.2
 
 ## Setting up an Android Build Environment
 
