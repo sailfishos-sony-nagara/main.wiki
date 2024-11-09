@@ -25,6 +25,8 @@ if [[ $SAILFISH_SDK ]]; then
 fi
 ```
 
+The `$HOME/nagara/mer` path is where you will install the platform SDK by `sudo tar --numeric-owner -p -C ~/nagara/mer -xjf Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2` as linked from HADK §4.2
+
 ## Setting up an Android Build Environment
 
 You could follow Chapter 4 from HADK or use some alternative environment. One option is to use Podman and docker configuration in https://github.com/sailfishos-sony-nagara/main repository. 
