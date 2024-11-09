@@ -66,8 +66,15 @@ HABUILD_SDK $
 cd $ANDROID_ROOT
 
 git clone -b main --recurse-submodules https://github.com/sailfishos-sony-nagara/droid-hal-sony-nagara .
+
 # To save space, you can add "--depth=1 -c" flags to repo init
 repo init -u https://github.com/mer-hybris/android.git -b $HAVERSION -m tagged-localbuild.xml
+
+# Add local manifests
+cd .repo
+git clone https://github.com/sailfishos-sony-nagara/local_manifests.git
+cd -
+
 # Adjust -j8 to bandwidth capabilities
 repo sync -j8
 ```
