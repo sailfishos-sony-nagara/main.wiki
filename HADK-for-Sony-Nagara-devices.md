@@ -91,9 +91,12 @@ git clone --recurse-submodules https://github.com/mer-hybris/droid-src-sony -b h
 ln -s droid-src/patches
 droid-src/apply-patches.sh --mb
 ./setup-sources.sh --mb
+
+# get droidmedia
+git clone https://github.com/sailfishos/droidmedia external/droidmedia
 ```
 
-## Build hybris-hal
+## Build hybris-hal and droidmedia
 
 ```bash
 HABUILD_SDK $
@@ -123,7 +126,7 @@ cp $FAMILY/dtbo-$HABUILD_DEVICE.img $ANDROID_ROOT/out/target/product/$HABUILD_DE
 cd -
 
 # build hybris-hal only and package it to avoid mixing with other services
-make -j$(nproc --all) hybris-hal
+make -j$(nproc --all) hybris-hal droidmedia
 ```
 
 Current build errors:
