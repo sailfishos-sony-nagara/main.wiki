@@ -64,6 +64,7 @@ that would have to have then your `.gitconfig`.
 HABUILD_SDK $
 
 cd $ANDROID_ROOT
+
 git clone -b main --recurse-submodules https://github.com/sailfishos-sony-nagara/droid-hal-sony-nagara .
 # To save space, you can add "--depth=1 -c" flags to repo init
 repo init -u https://github.com/mer-hybris/android.git -b $HAVERSION -m tagged-localbuild.xml
@@ -83,4 +84,32 @@ git clone --recurse-submodules https://github.com/mer-hybris/droid-src-sony -b h
 ln -s droid-src/patches
 droid-src/apply-patches.sh --mb
 ./setup-sources.sh --mb
+```
+
+## Build hybris-hal
+
+```bash
+HABUILD_SDK $
+
+cd $ANDROID_ROOT
+
+# remove out to rebuild without additional android bits
+# pulled by some services below (miniaudiopolicyservice)
+rm -rf out
+
+source build/envsetup.sh
+export USE_CCACHE=1
+lunch aosp_$DEVICE-user
+cd kernel/sony/msm-5.15/common-kernel
+./build-kernels-clang.sh -d $HABUILD_DEVICE -O $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/obj/kernel
+cd -
+
+# FIXME after changes in Sony kernel will be merged
+cd kernel/sony/msm-5.15/common-kernel
+cp dtbo-$HABUILD_DEVICE.img $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/dtbo.img
+cd -
+
+# build hybris-hal only and package it to avoid mixing with other services
+make -j$(nproc --all) hybris-hal
+
 ```
