@@ -45,13 +45,14 @@ HADK related environment variables to podman, write a script or run something li
 podman run --rm -it \
   -v $ANDROID_ROOT:/android \
   -v $ANDROID_ROOT-userconfig:/root \
+  -v $ANDROID_ROOT_REPO/.repo:/android/.repo \
   -e DEVICE=$DEVICE -e HABUILD_DEVICE=$HABUILD_DEVICE \
-  -e PS1='Android $HABUILD_DEVICE/$DEVICE \W \$ ' \
   -e VENDOR=$VENDOR \
   -e FAMILY=$FAMILY \
   -e ANDROID_VERSION_MAJOR=$ANDROID_VERSION_MAJOR \
   -e HAVERSION=$HAVERSION \
   -e PORT_ARCH=$PORT_ARCH \
+  -e ANDROID_ROOT=/android \
   android-env:latest
 ```
 Above, folder `$ANDROID_ROOT-userconfig` should be available and it would keep your last command history. Its also a folder
