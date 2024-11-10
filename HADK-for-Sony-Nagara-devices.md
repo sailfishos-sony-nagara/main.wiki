@@ -184,3 +184,16 @@ sed -ie "s/@DEVICE@/$HABUILD_DEVICE/" hybris/mw/droidmedia-localbuild/rpm/droidm
 mv hybris/mw/droidmedia-$DROIDMEDIA_VERSION.tgz hybris/mw/droidmedia-localbuild
 rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
 ```
+
+# Boot images
+
+Boot images package [droid-hal-img-boot-sony-nagara](https://github.com/sailfishos-sony-nagara/droid-hal-img-boot-sony-nagara) requires few mkbootimg parameters that can be obtained using scripts from AOSP sources. For that, use AOSP boot and vendor_boot images:
+
+```bash
+$AOSP/system/tools/mkbootimg/unpack_bootimg.py --boot_img $AOSP/out/target/product/pdx223/boot.img --format=mkbootimg
+$AOSP/system/tools/mkbootimg/unpack_bootimg.py --boot_img $AOSP/out/target/product/pdx223/vendor_boot.img --format=mkbootimg
+```
+
+Fill the data into SPEC files taking care of keeping macros for some command parameters.
+
+Note that, at this stage, some vendor_boot parameters that concern initrd were carried over from Zambezi port.
