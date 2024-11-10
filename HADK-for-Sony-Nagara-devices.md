@@ -185,7 +185,7 @@ mv hybris/mw/droidmedia-$DROIDMEDIA_VERSION.tgz hybris/mw/droidmedia-localbuild
 rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
 ```
 
-# Boot images
+## Boot images
 
 Boot images package [droid-hal-img-boot-sony-nagara](https://github.com/sailfishos-sony-nagara/droid-hal-img-boot-sony-nagara) requires few mkbootimg parameters that can be obtained using scripts from AOSP sources. For that, use AOSP boot and vendor_boot images:
 
