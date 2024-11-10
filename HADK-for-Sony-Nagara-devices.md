@@ -273,3 +273,44 @@ rmdir $ANDROID_SYSPART-tmp
 cd $ANDROID_ROOT
 rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/droid-system-$VENDOR-template --spec=rpm/droid-system-$HABUILD_DEVICE.spec --spec=rpm/droid-system-$HABUILD_DEVICE-$DEVICE.spec
 ```
+
+## Build image
+
+After all builds are finished at OBS, build the image using `mic`. This procedure is simplified using the scripts from [main/scripts](https://github.com/sailfishos-sony-nagara/main/tree/main/scripts).
+
+Prepare location for images:
+```bash
+HOST $
+
+cd $ANDROID_ROOT
+
+export RELEASE=4.6.0.15
+mkdir -p releases/$RELEASE
+cd releases/$RELEASE
+```
+
+Next, get KS using `get_ks.sh`:
+
+```bash
+HOST $
+
+# may require few python packages to be installed
+# adjust for your device
+scripts/get_ks.sh https://repo.sailfishos.org/obs/nemo:/devel:/hw:/sony:/nagara/sailfish_latest_aarch64/aarch64/ xqct54
+```
+
+Right now we have a bug that should be fixed by community-adaptation (probably should just use a fork for it) and we have to fix manually a line defining one of the repositories:
+- Replace device with `nagara` in `repo --name=adaptation-community-xqct54-@RELEASE@ --baseurl=https://repo.sailfishos.org/obs/nemo:/devel:/hw:/sony:/xqct54/sailfish_latest_@ARCH@/` 
+
+After that, build image using `mic`:
+```bash
+PLATFORM_SDK $
+
+RELEASE_DIR=$ANDROID_ROOT/releases/$RELEASE
+cd $RELEASE_DIR
+
+sudo mic create loop --arch=$PORT_ARCH \
+     --tokenmap=ARCH:$PORT_ARCH,RELEASE:$RELEASE,EXTRA_NAME:$EXTRA_NAME,DEVICEMODEL:$DEVICE \
+     --record-pkgs=name,url --outdir=sfe-$DEVICE-$RELEASE$EXTRA_NAME \
+     Jolla-@RELEASE@-$DEVICE-@ARCH@.ks
+```
