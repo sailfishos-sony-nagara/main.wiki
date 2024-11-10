@@ -187,6 +187,8 @@ rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
 
 ## Boot images
 
+This is needed at the initial stage of the port. As soon as boot images SPEC is defined, you can skip this section as the images are built automatically at OBS.
+
 Boot images package [droid-hal-img-boot-sony-nagara](https://github.com/sailfishos-sony-nagara/droid-hal-img-boot-sony-nagara) requires few mkbootimg parameters that can be obtained using scripts from AOSP sources. For that, use AOSP boot and vendor_boot images:
 
 ```bash
