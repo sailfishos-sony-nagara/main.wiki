@@ -1,6 +1,6 @@
 This is based on https://docs.sailfishos.org/Develop/HW_Adaptation/Sailfish_X_Xperia_Android_13_Build_and_Flash and adjusted for Nagara platform.
 
-## .hadk.env
+## Environment variables in .hadk.env
 
 ```bash
 # device-specific section
@@ -127,7 +127,7 @@ cd kernel/sony/msm-5.15/common-kernel
 cp $FAMILY/dtbo-$HABUILD_DEVICE.img $ANDROID_ROOT/out/target/product/$HABUILD_DEVICE/dtbo.img
 cd -
 
-# build hybris-hal only and package it to avoid mixing with other services
+# build hybris-hal and droidmedia
 make -j$(nproc --all) hybris-hal droidmedia
 ```
 
@@ -197,3 +197,77 @@ $AOSP/system/tools/mkbootimg/unpack_bootimg.py --boot_img $AOSP/out/target/produ
 Fill the data into SPEC files taking care of keeping macros for some command parameters.
 
 Note that, at this stage, some vendor_boot parameters that concern initrd were carried over from Zambezi port.
+
+## System and vendor
+
+The port needs system and vendor images. For that, setup separate folder where you would checkout base sources and build them.
+
+```bash
+HOST $
+
+source ~/.hadk.env
+
+export ANDROID_SYSPART=$ANDROID_ROOT-syspart
+
+mkdir -p $ANDROID_SYSPART
+cd $ANDROID_SYSPART
+
+# if you plan to contribute to syspart (/system partition), remove "--depth=1" and "-c" flags below
+repo init -u git://github.com/mer-hybris/android.git -b $HAVERSION -m tagged-manifest.xml --depth=1
+# Adjust -j8 to bandwidth capabilities
+repo sync -j8 --fetch-submodules -c
+ln -s rpm/patches .
+rpm/apply-patches.sh --mb
+
+# build images
+source build/envsetup.sh
+export USE_CCACHE=1
+export CCACHE_EXEC=/usr/bin/ccache
+# FIXME: replace later with -user
+lunch aosp_$DEVICE-userdebug
+make -j$(nproc --all) systemimage vendorimage
+```
+
+With images ready, package them
+```bash
+PLATFORM_SDK $
+
+mkdir -p $ANDROID_SYSPART-tmp
+mkdir -p $ANDROID_SYSPART-mnt-system
+mkdir -p $ANDROID_SYSPART-mnt-vendor/vendor
+
+simg2img $ANDROID_SYSPART/out/target/product/$HABUILD_DEVICE/system.img $ANDROID_SYSPART-tmp/system.img.raw
+simg2img $ANDROID_SYSPART/out/target/product/$HABUILD_DEVICE/vendor.img $ANDROID_SYSPART-tmp/vendor.img.raw
+
+sudo mount $ANDROID_SYSPART-tmp/system.img.raw $ANDROID_SYSPART-mnt-system
+sudo mount $ANDROID_SYSPART-tmp/vendor.img.raw $ANDROID_SYSPART-mnt-vendor/vendor
+# if fails:
+# sudo losetup /dev/loop1 $ANDROID_SYSPART-tmp/vendor.img.raw
+# sudo mount /dev/loop1 $ANDROID_SYSPART-mnt-vendor/vendor
+
+# prepare copy location
+cd $ANDROID_ROOT/hybris/mw
+D=droid-system-$VENDOR-template
+git clone --recursive https://github.com/mer-hybris/$D
+cd $D
+
+# The following command will throw up patch errors for `init.wod.rc`, `ld.config.28.txt` and `ld.config.29.txt`. These are to be expected and can be ignored.
+sudo droid-system-device/helpers/copy_tree.sh $ANDROID_SYSPART-mnt-system/system $ANDROID_SYSPART-mnt-vendor/vendor rpm/droid-system-$HABUILD_DEVICE.spec
+sudo chown -R $USER .
+
+# cleanup
+sudo umount $ANDROID_SYSPART-mnt-vendor/vendor
+sudo umount $ANDROID_SYSPART-mnt-system
+
+# if losetup was used above:
+# sudo losetup -d /dev/loop1
+# sudo losetup -a
+
+rm $ANDROID_SYSPART-tmp/{system,vendor}.img.raw
+sudo rm -rf $ANDROID_SYSPART-mnt-{system,vendor}
+rmdir $ANDROID_SYSPART-tmp
+
+# package it
+cd $ANDROID_ROOT
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/droid-system-$VENDOR-template --spec=rpm/droid-system-$HABUILD_DEVICE.spec --spec=rpm/droid-system-$HABUILD_DEVICE-$DEVICE.spec
+```
