@@ -225,7 +225,7 @@ source build/envsetup.sh
 export USE_CCACHE=1
 export CCACHE_EXEC=/usr/bin/ccache
 # FIXME: replace later with -user
-lunch aosp_$DEVICE-userdebug
+lunch aosp_$DEVICE-ap2a-userdebug
 make -j$(nproc --all) systemimage vendorimage
 ```
 
