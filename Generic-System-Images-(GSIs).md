@@ -12,3 +12,4 @@ This one built based on Lineage 21 ([xda](https://xdaforums.com/t/gsi-14-lineage
   - VoLTE requires a Settings app checkbox to force it, and correct APN settings
   - While voice LTE works, SMS sending/receiving is not stable (in my case SMS receiving)
 - This build is useful because it gives `adb root` access and you more easily inspect the rest of the stock firmware.
+- If this build doesn't work (didn't work when testing once on 1IV), try "TD" version. One that booted and seemed to work during light testing was lineage-21.0-20241018-UNOFFICIAL-arm64_bvS.img
