@@ -326,6 +326,7 @@ In our case, to switch from LVM to regular build. Corresponding changes are done
   #define have_custom_vendor_boot 1
   ```
   - Comment out in the same spec `Requires: droid-system-%{device}`
+  - In `%define makefstab_skip_entries` define those partitions that should be mounted using [droid-config mounts](https://github.com/sailfishos-sony-nagara/droid-config-sony-nagara/tree/main/sparse/usr/lib/systemd/system) or, when going back to LVM, will be part of LVM image
   - Add in`%define installable_zip 1`
 
 - [droid-config-sony-nagara](https://github.com/sailfishos-sony-nagara/droid-config-sony-nagara/tree/main)
