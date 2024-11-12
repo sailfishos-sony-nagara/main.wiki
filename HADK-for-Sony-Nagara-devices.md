@@ -313,3 +313,21 @@ sudo mic create loop --arch=$PORT_ARCH \
      --record-pkgs=name,url --outdir=sfe-$DEVICE-$RELEASE$EXTRA_NAME \
      Jolla-@RELEASE@-$DEVICE-@ARCH@.ks
 ```
+
+## Switching between LVM and regular build
+
+In our case, to switch from LVM to regular build. Corresponding changes are done in `nolvm` branches of the repositories:
+
+- [droid-hal-sony-nagara](https://github.com/sailfishos-sony-nagara/droid-hal-sony-nagara/blob/4d28b59075d7c18976ca0d5705284d64a90a88f7/rpm/droid-hal-common.inc#L9): 
+  - Comment out
+  ```
+  #define have_custom_img_boot 1
+  #define have_custom_img_recovery 1
+  #define have_custom_vendor_boot 1
+  ```
+  - Comment out in the same spec `Requires: droid-system-%{device}`
+  - Add in`%define installable_zip 1`
+
+- [droid-config-sony-nagara](https://github.com/sailfishos-sony-nagara/droid-config-sony-nagara/tree/main)
+  - In droid-config-common.inc: Comment out `Requires: droid-system-%{device}-%{rpm_device}`
+  - Rename kickstart folder into something else (kickstart-disabled)
