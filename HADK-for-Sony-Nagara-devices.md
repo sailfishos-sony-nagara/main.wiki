@@ -332,3 +332,33 @@ In our case, to switch from LVM to regular build. Corresponding changes are done
 - [droid-config-sony-nagara](https://github.com/sailfishos-sony-nagara/droid-config-sony-nagara/tree/main)
   - In droid-config-common.inc: Comment out `Requires: droid-system-%{device}-%{rpm_device}`
   - Rename kickstart folder into something else (kickstart-disabled)
+
+To create image, use the following `mic` command with KS obtained as described above:
+```
+sudo mic create fs --pack-to=sfe-$DEVICE-$RELEASE$EXTRA_NAME.tar.gz --arch=$PORT_ARCH \
+     --tokenmap=ARCH:$PORT_ARCH,RELEASE:$RELEASE,EXTRA_NAME:$EXTRA_NAME,DEVICEMODEL:$DEVICE \
+     --record-pkgs=name,url  --outdir=mic Jolla-@RELEASE@-$DEVICE-@ARCH@.ks
+```
+
+This will fail due to not being `tar.bz2`, but the data for flashing will be there.
+
+To flash, use the "alternative" procedure as described in Sake port:
+
+- Boot into recovery
+- On PC, run `adb root` and then `adb shell`
+- In recovery, format userdata partition using `mkfs.ext4` (sda94 for us)
+- Mount it to `/data`
+- On PC, push your SFOS tar.gz: `adb push ...tar.gz /data/`
+- On device, via adb shell, extract it:
+  ```
+  mkdir -p /data/.stowaways/sailfishos
+  tar --numeric-owner -xvzf ...tar.gz -C /data/.stowaways/sailfishos
+  ```
+- After that, go from recovery directly to fastbootd
+- In fastbootd, flash hybris-boot, dtbo, vendor_boot:
+  ```
+  fastboot flash dtbo dtbo.img
+  fastboot flash vendor_boot vendor_boot.img
+  fastboot flash boot hybris-boot.img
+  ```
+- Reboot
