@@ -44,3 +44,9 @@ cd dtbo-extracted
 extract-dtb -o . ../ROM/dtbo_X-FLASH-ALL-6348.img
 for file in *.dtb; do; dtc -I dtb -O dts -o "${file%.dtb}.dts" "$file"; done
 ```
+
+## Extracting kernel config
+
+- Grab [extract-ikconfig](https://github.com/torvalds/linux/blob/master/scripts/extract-ikconfig) script. 
+- Extract kernel from boot image as described above
+- Extract kernel config by running `extract-ikconfig kernel`
