@@ -345,16 +345,27 @@ This will fail due to not being `tar.bz2`, but the data for flashing will be the
 To flash, use the "alternative" procedure as described in Sake port:
 
 - Boot into recovery
-- On PC, run `adb root` and then `adb shell`
-- In recovery, format userdata partition using `mkfs.ext4` (sda94 for us)
-- Mount it to `/data`
-- On PC, push your SFOS tar.gz: `adb push ...tar.gz /data/`
+- On PC, run `adb root`
+- Check that userdata is /dev/block/sda94: `adb shell ls -l /dev/block/by-name/userdata`
+- If it is, format it: `adb shell mkfs.ext4 /dev/block/sda94`
+- Mount it to `/data`: `adb shell mount -t ext4 /dev/block/sda94 /data`
+- Check that it is mounted: `adb shell df -h`
+- Push your SFOS tar.gz: `adb push sfe-xqct54-4.6.0.15.tar.gz /data/`
 - On device, via adb shell, extract it:
   ```
   mkdir -p /data/.stowaways/sailfishos
-  tar --numeric-owner -xvzf ...tar.gz -C /data/.stowaways/sailfishos
+  tar --numeric-owner -xvzf /data/sfe-xqct54-4.6.0.15.tar.gz -C /data/.stowaways/sailfishos
   ```
-- After that, go from recovery directly to fastbootd
+- Check that you have files extracted by looking at SFOS root on device: `ls -l /data/.stowaways/sailfishos/`
+- If you want to debug init, on device via adb shell:
+  ```
+  cd /data/.stowaways/sailfishos
+  touch init_enter_debug2
+  chroot .
+  /usr/bin/systemctl mask usb-moded
+  ```
+- Close adb shell
+- After that, go from recovery directly to fastbootd (select option "Enter fastboot" in recovery menu on device)
 - In fastbootd, flash hybris-boot, dtbo, vendor_boot:
   ```
   fastboot flash dtbo dtbo.img
