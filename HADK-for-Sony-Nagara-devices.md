@@ -365,6 +365,7 @@ To flash, use the "alternative" procedure as described in Sake port:
   /usr/bin/systemctl mask usb-moded
   ```
 - Close adb shell
+- Unmount /data: `adb shell umount /data`
 - After that, go from recovery directly to fastbootd (select option "Enter fastboot" in recovery menu on device)
 - In fastbootd, flash hybris-boot, dtbo, vendor_boot:
   ```
