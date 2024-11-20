@@ -132,3 +132,6 @@ out/host/linux-x86/bin/avbtool add_hash_footer \
   --hash_algorithm sha256
 ```
 
+Using this approach, it is possible to boot GKI kernels, such as KernelSU (https://github.com/tiann/KernelSU/releases/download/v1.0.2/android12-5.10.205_2024-03-boot.img.gz).
+
+
