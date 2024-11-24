@@ -20,6 +20,36 @@ To examine content of `sin`-files:
 
 Extracting examples below are written assuming that `unsin` tool has been applied already and you have raw image file for that partition.
 
+## Mounting partitions
+
+To simplify work with stock ROM, there are several scripts in this repository that allow you to extract and mount partitions from downloaded stock ROM in order to reproduce environment on your device. Scripts are in https://github.com/sailfishos-sony-nagara/main/tree/main/scripts .
+
+First, unsin all `sin`-files from the ROM using `unsin-all.sh` script. This script requires `unsin` tool to be in `$PATH` and takes the source folder with ROM and target directory for writing `img` files as arguments. Example:
+```bash
+unsin-all.sh \ 
+  XQ-CT54_Customized\ EU-UK_64.2.A.2.185 \
+  XQ-CT54_Customized\ EU-UK_64.2.A.2.185\ Unpacked
+```
+
+Second, unpack super partition:
+```bash
+unpack-super.sh \
+  XQ-CT54_Customized\ EU-UK_64.2.A.2.185\ Unpacked
+```
+This script takes folder with `img` files as an argument and creates `super` sub-folder in it with the images of partitions from super-partition unpacked into it.
+
+To mount the images into a tree, use `mount-stock.sh` script:
+```bash
+mount-stock.sh XQ-CT54_Customized\ EU-UK_64.2.A.2.185\ Unpacked root
+```
+It takes two arguments: folder with images and the name of the folder where you want to mount the images. In the example above, folder `root` is created (if missing) and images are mounted in that folder. Now you can explore contents of the files in the images.
+
+To unmount all images, run `umount-stock.sh`:
+```bash
+umount-stock.sh root
+```
+Argument to the script is the name of the folder with the mounted images.
+
 ## Extracting boot
 
 Ramdisk and kernel can be extracted from boot image. For that, use AOSP sources (`$AOSP` in the commands below):
