@@ -1,8 +1,9 @@
+
+Below are some Lineage porting notes that maybe important at some stage later
+
+## Device specific configuration - Yodo example
+
 There is no Lineage OS port for Xperia Nagara. If we want to make one, here are the repositories that were needed for Yodo.
-
-
-
-## Device specific configuration
 
 - [GitHub - LineageOS/android_device_sony_pdx234](https://github.com/LineageOS/android_device_sony_pdx234)
   
@@ -30,11 +31,7 @@ Tracked using lineage.dependencies and includes in BoardConfig.mk
 
 We can get missing information from stock ROM. See [Extracting-data-from-stock-ROM](Extracting-data-from-stock-ROM).
 
-## Porting notes
-
-Below are some Lineage porting notes that maybe important at some stage later
-
-### Device trees
+## Device trees
 
 Some differences that stayed after importing Sony copyleft trees:
 
