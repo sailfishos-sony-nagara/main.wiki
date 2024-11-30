@@ -29,3 +29,47 @@ Tracked using lineage.dependencies and includes in BoardConfig.mk
 * Kernel and modules: [Open source archives](https://developer.sony.com/open-source/aosp-on-xperia-open-devices/downloads/open-source-archives) ; For codes see copyleft dts repo above
 
 We can get missing information from stock ROM. See [Extracting-data-from-stock-ROM](Extracting-data-from-stock-ROM).
+
+## Porting notes
+
+Below are some Lineage porting notes that maybe important at some stage later
+
+### Device trees
+
+Some differences that stayed after importing Sony copyleft trees:
+
+```
+Differing file without match: qcom/waipio-cdp.dtsi
+Differing file without match: qcom/waipio-mtp.dtsi
+Differing file without match: qcom/waipio-qrd.dtsi
+```
+
+The differences are all related to NFC. One of them:
+```diff
+diff ~/stock/kernel-copyleft-dts/devicetree/qcom/waipio-qrd.dtsi qcom/waipio-qrd.dtsi             
+146a147,170
+> &qupv3_se9_i2c {
+>       status = "ok";
+>       qcom,clk-freq-out = <1000000>;
+>       #address-cells = <1>;
+>       #size-cells = <0>;
+>       nq@28 {
+>               compatible = "qcom,sn-nci";
+>               reg = <0x28>;
+>               qcom,sn-irq = <&tlmm 46 0x00>;
+>               qcom,sn-ven = <&tlmm 34 0x00>;
+>               qcom,sn-firm = <&tlmm 45 0x00>;
+>               qcom,sn-clkreq = <&tlmm 35 0x00>;
+>               qcom,sn-vdd-1p8-supply = <&S10B>;
+>               qcom,sn-vdd-1p8-voltage = <1800000 1800000>;
+>               qcom,sn-vdd-1p8-current = <157000>;
+>               interrupt-parent = <&tlmm>;
+>               interrupts = <46 0>;
+>               interrupt-names = "nfc_irq";
+>               pinctrl-names = "nfc_active", "nfc_suspend";
+>               pinctrl-0 = <&nfc_int_active &nfc_enable_active>;
+>               pinctrl-1 = <&nfc_int_suspend &nfc_enable_suspend>;
+>       };
+> };
+> 
+```
