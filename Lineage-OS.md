@@ -70,3 +70,18 @@ diff ~/stock/kernel-copyleft-dts/devicetree/qcom/waipio-qrd.dtsi qcom/waipio-qrd
 > };
 > 
 ```
+
+## Kernel
+
+Kernel and its modules were merged with Sony changes. To identify changes, `find-archive-matches.py` script was used. 
+
+When comparing the changes in modules, it makes sense to use original repository that contained corresponding subtree in android_kernel_sony_sm8450-modules and figure out which commit of that original repository was used by Sony. Later, after applying the changes, merging to the tag used by android_kernel_sony_sm8450-modules and only then copying changes to android_kernel_sony_sm8450-modules.
+
+Some changes that were not propagated yet to the kernel:
+
+```
+drivers/firmware:
+Differing file without match: qcom/Kconfig
+Differing file without match: qcom/tz_log.c
+
+```
