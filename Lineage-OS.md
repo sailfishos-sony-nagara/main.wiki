@@ -83,5 +83,28 @@ Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226-common.c
 Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226-i2c.c
 Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226.h
 Differing file without match: drivers/usb/dwc3/dwc3-msm-core.c
+
+Missing directory: drivers/bus/mhi/core
+Missing file: drivers/block/null_blk.h
+Missing file: drivers/block/null_blk_main.c
+Missing file: drivers/block/null_blk_trace.c
+Missing file: drivers/block/null_blk_trace.h
+Missing file: drivers/block/null_blk_zoned.c
+Missing file: drivers/block/sx8.c
+Missing file: drivers/bus/mhi/core/Makefile
+Missing file: drivers/bus/mhi/core/boot.c
+Missing file: drivers/bus/mhi/core/debugfs.c
+Missing file: drivers/bus/mhi/core/init.c
+Missing file: drivers/bus/mhi/core/internal.h
+Missing file: drivers/bus/mhi/core/main.c
+Missing file: drivers/bus/mhi/core/misc.c
+Missing file: drivers/bus/mhi/core/misc.h
+Missing file: drivers/bus/mhi/core/pm.c
+Missing file: drivers/input/serio/i8042-x86ia64io.h
+Missing file: drivers/misc/kxrctrl/README.md
+Missing file: drivers/misc/kxrctrl/aphost.c
+Missing file: drivers/misc/kxrctrl/aphost.h
+Missing file: drivers/misc/kxrctrl/local_rled_chip.c
+Missing file: drivers/net/vxlan.c
 ```
 
