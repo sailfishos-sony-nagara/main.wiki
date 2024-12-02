@@ -77,3 +77,11 @@ Kernel and its modules were merged with Sony changes. To identify changes, `find
 
 When comparing the changes in modules, it makes sense to use original repository that contained corresponding subtree in android_kernel_sony_sm8450-modules and figure out which commit of that original repository was used by Sony. Later, after applying the changes, merging to the tag used by android_kernel_sony_sm8450-modules and only then copying changes to android_kernel_sony_sm8450-modules.
 
+Few changes in Kernel not merged so far:
+```
+Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226-common.c
+Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226-i2c.c
+Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226.h
+Differing file without match: drivers/usb/dwc3/dwc3-msm-core.c
+```
+
