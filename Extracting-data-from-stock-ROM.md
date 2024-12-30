@@ -166,7 +166,14 @@ Using this approach, it is possible to boot GKI kernels, such as KernelSU (https
 
 ## Building Stock kernel
 
-Stock kernel is distributed as 2 kernels - one is GKI and the second has modules adjusted by Sony. To build, follow https://source.android.com/docs/setup/build/building-kernels to setup the sources. Then add external kernel, for example into `external/kernel`. With that set, you can build as follows
+Stock kernel is distributed as 2 kernels - one is GKI and the second has modules adjusted by Sony. To build, follow https://source.android.com/docs/setup/build/building-kernels to setup the sources. Then add external kernel, for example into `external/kernel`. 
+
+Optionally, add KernelSU to GKI kernel (under `custom`) by running the following script in custom folder:
+```
+curl -LSs "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -
+```
+
+With that set, you can build as follows
 
 ```bash
 export BUILD_CONFIG=external/kernel/build.config.msm.waipio
