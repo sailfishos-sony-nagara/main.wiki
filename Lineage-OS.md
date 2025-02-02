@@ -33,6 +33,8 @@ We can get missing information from stock ROM. See [Extracting-data-from-stock-R
 
 ## Device trees
 
+At the moment of writing, device trees are buggy and do not allow to boot. To work around it, stock DTB (on vendor_boot) and DTBO (dtbo image) can be used.
+
 Some differences that stayed after importing Sony copyleft trees:
 
 ```
@@ -77,34 +79,20 @@ Kernel and its modules were merged with Sony changes. To identify changes, `find
 
 When comparing the changes in modules, it makes sense to use original repository that contained corresponding subtree in android_kernel_sony_sm8450-modules and figure out which commit of that original repository was used by Sony. Later, after applying the changes, merging to the tag used by android_kernel_sony_sm8450-modules and only then copying changes to android_kernel_sony_sm8450-modules.
 
-Few changes in Kernel not merged so far:
-```
-Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226-common.c
-Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226-i2c.c
-Differing file without match: drivers/media/radio/rtc6226/radio-rtc6226.h
-Differing file without match: drivers/usb/dwc3/dwc3-msm-core.c
+## Overlays
 
-Missing directory: drivers/bus/mhi/core
-Missing file: drivers/block/null_blk.h
-Missing file: drivers/block/null_blk_main.c
-Missing file: drivers/block/null_blk_trace.c
-Missing file: drivers/block/null_blk_trace.h
-Missing file: drivers/block/null_blk_zoned.c
-Missing file: drivers/block/sx8.c
-Missing file: drivers/bus/mhi/core/Makefile
-Missing file: drivers/bus/mhi/core/boot.c
-Missing file: drivers/bus/mhi/core/debugfs.c
-Missing file: drivers/bus/mhi/core/init.c
-Missing file: drivers/bus/mhi/core/internal.h
-Missing file: drivers/bus/mhi/core/main.c
-Missing file: drivers/bus/mhi/core/misc.c
-Missing file: drivers/bus/mhi/core/misc.h
-Missing file: drivers/bus/mhi/core/pm.c
-Missing file: drivers/input/serio/i8042-x86ia64io.h
-Missing file: drivers/misc/kxrctrl/README.md
-Missing file: drivers/misc/kxrctrl/aphost.c
-Missing file: drivers/misc/kxrctrl/aphost.h
-Missing file: drivers/misc/kxrctrl/local_rled_chip.c
-Missing file: drivers/net/vxlan.c
+sm8450-common/overlay of Lineage is filled using information from stock. To extract it, find the corresponding APK and extract data as shown in the example below:
+
+```
+java -jar $LINEAGE_SOURCE/prebuilts/extract-tools/common/apktool/apktool.jar \
+ d root/product/overlay/CarrierConfig-Platform-Overlay.apk \
+ -o CarrierConfig_decoded
 ```
 
+Here, new directory CarrierConfig_decoded will be created and XML files will be extracted.
+
+The used overlays and corresponding APK:
+
+- CarrierConfigResCommon: product/overlay/CarrierConfig-Platform-Overlay.apk
+- SonyNagaraFrameworksResCommon: not really sure where the data comes from, would have to look into it
+- 
