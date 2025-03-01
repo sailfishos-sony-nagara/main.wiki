@@ -95,4 +95,16 @@ The used overlays and corresponding APK:
 
 - CarrierConfigResCommon: product/overlay/CarrierConfig-Platform-Overlay.apk
 - SonyNagaraFrameworksResCommon: not really sure where the data comes from, would have to look into it
-- 
+
+# config.fs
+
+config.fs can be generated from ROM using a script distributed with Lineage sources by running it from the root of source 
+tree as shown below:
+
+```
+lineage/scripts/config-fs-gen/config-fs-gen.py \
+   bionic/libc/kernel/uapi/linux/capability.h \
+   system/core/libcutils/include/private/android_filesystem_config.h \
+   ~/nagara/stock/root/vendor/etc/group ~/nagara/stock/root/*/etc/fs_config* \
+   > device/sony/sm8450-common/config.fs
+```
