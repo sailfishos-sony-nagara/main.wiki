@@ -108,3 +108,42 @@ lineage/scripts/config-fs-gen/config-fs-gen.py \
    ~/nagara/stock/root/vendor/etc/group ~/nagara/stock/root/*/etc/fs_config* \
    > device/sony/sm8450-common/config.fs
 ```
+
+## Building Lineage
+
+Setup build environment. You can use [Dockerfile](https://github.com/sailfishos-sony-nagara/main/tree/main/android-build) or follow
+https://wiki.lineageos.org/devices/pdx234/build/ instructions
+
+In Android build environment, setup sources as described in https://wiki.lineageos.org/devices/pdx234/build/ until you get to device-specific code. Instead of that, clone the following repos in your Lineage source root:
+
+```
+git clone https://github.com/rinigus/android_device_sony_pdx223 device/sony/pdx223
+git clone https://github.com/rinigus/android_device_sony_sm8450-common device/sony/sm8450-common
+```
+
+Get kernel, kernel modules, and device trees from https://github.com/sony-nagara . Put them into expected location.
+
+To extract blobs, use instructions in https://github.com/sailfishos-sony-nagara/main/wiki/Extracting-data-from-stock-ROM and mount it in your Android environment in such way that you could extract them by running 
+
+```
+cd device/sony/pdx223 && ./extract-files.sh /stock
+```
+
+or similar.
+
+Before building, get the patches:
+
+```
+repopick 423299 423083 410938
+repopick -f 423304
+```
+
+Add stock dtb to device/sony/pdx223/dtb/stock.dtb (current device tree doesn't work). 
+
+Then build with
+
+```
+breakfast pdx223 eng && m && /bin/bash -c "(out/host/linux-x86/bin/mkbootimg --dtb device/sony/pdx223/dtb/stock.dtb --base 0x00000000 --pagesize 4096 --vendor_cmdline \"video=vfb:640x400,bpp=32,memsize=3072000 androidboot.selinux=permissive avc.debug=0 audit=0 buildproduct=pdx223 bootconfig printk.devkmsg=on printk.always_kmsg_dump printk.ratelimit=0\" --vendor_bootconfig out/target/product/pdx223/vendor-bootconfig.img --header_version 4 --vendor_ramdisk out/target/product/pdx223/obj/PACKAGING/vendor_boot_intermediates/vendor_ramdisk.cpio.lz4  --vendor_boot out/target/product/pdx223/vendor_boot.img ) && (size=\$(for i in out/target/product/pdx223/vendor_boot.img; do stat -c \"%s\" \"\$i\" | tr -d '\\n'; echo +; done; echo 0); total=\$(( \$( echo \"\$size\" ) )); printname=\$(echo -n \"out/target/product/pdx223/vendor_boot.img\" | tr \" \" +); maxsize=\$((0x6000000)); if [ \"\$total\" -gt \"\$maxsize\" ]; then echo \"error: \$printname too large (\$total > \$maxsize)\"; false; elif [ \"\$total\" -gt \$((maxsize - 32768)) ]; then echo \"WARNING: \$printname approaching size limit (\$total now; limit \$maxsize)\"; fi ) && (out/host/linux-x86/bin/avbtool add_hash_footer            --image out/target/product/pdx223/vendor_boot.img           --partition_size 0x6000000         --partition_name vendor_boot            --prop com.android.build.vendor_boot.fingerprint:\$(cat out/target/product/pdx223/build_fingerprint.txt) )"
+```
+
+When flashing, keep DTBO.img as it is from stock.
