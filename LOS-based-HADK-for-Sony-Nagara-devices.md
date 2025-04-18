@@ -111,6 +111,12 @@ rm -rf out
 source build/envsetup.sh
 export USE_CCACHE=1
 
+# define env variable to pull in SFOS kernel config
+export SAILFISH_BUILD=1
+
 # build hybris-hal, kernel, and droidmedia
 make -j$(nproc --all) hybris-hal droidmedia
+
+# check kernel
+hybris/mer-kernel-check/mer_verify_kernel_config ./out/target/product/$HABUILD_DEVICE/obj/KERNEL_OBJ/.config
 ```
