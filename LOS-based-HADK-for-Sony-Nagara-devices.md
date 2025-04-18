@@ -97,7 +97,7 @@ hybris-patches/apply-patches.sh --mb
 
 ```
 
-# Build hybris-hal and droidmedia
+## Build hybris-hal and droidmedia
 
 ```bash
 HABUILD_SDK $
