@@ -1,0 +1,98 @@
+This is based on earlier AOSP HADK and SFOS HADK documents.
+
+## Environment variables in .hadk.env
+
+```bash
+# device-specific section
+export DEVICE=xqct54
+export HABUILD_DEVICE=pdx223
+
+export PLATFORM_SDK_ROOT="$HOME/nagara/mer"
+export ANDROID_ROOT="$HOME/nagara/hadk"
+
+export VENDOR=sony
+export FAMILY=nagara
+export ANDROID_VERSION_MAJOR=14
+export HAVERSION=lineage-21.0
+
+export PORT_ARCH="aarch64"
+
+alias sfossdk=$PLATFORM_SDK_ROOT/sdks/sfossdk/sdk-chroot
+
+if [[ $SAILFISH_SDK ]]; then
+   PS1='PlatformSDK $HABUILD_DEVICE/$DEVICE \W \$ '
+   PROMPT_COMMAND='printf "\033kPlatformSDK $HABUILD_DEVICE/$DEVICE\033\\" "${USER}" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"'
+fi
+```
+
+The `$HOME/nagara/mer` path is where you will install the platform SDK by `sudo tar --numeric-owner -p -C ~/nagara/mer/sdks/sfossdk/ -xjf Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2` as linked from HADK §4.2
+
+## Setting up an Android Build Environment
+
+You could follow Chapter 4 from HADK or use some alternative environment. One option is to use Podman and docker configuration in https://github.com/sailfishos-sony-nagara/main repository. 
+
+To use Podman with the included Dockerfile, proceed as follows:
+- change to `android-build` subfolder of `main` repository
+- rename `.gitconfig.template` to `.gitconfig` and fill-in information
+- build the image: `podman build --no-cache -t android-env .`
+
+After that, you can enter the environment with
+```bash
+podman run --rm -it -v `pwd`:/android android-env:latest
+```
+
+inside your `$ANDROID_ROOT` folder. If using this environment, `$ANDROID_ROOT` will be set to `/android`. To pass 
+HADK related environment variables to podman, write a script or run something like
+```bash
+podman run --rm -it \
+  -v $ANDROID_ROOT:/android \
+  -v $ANDROID_ROOT-userconfig:/root \
+  -v $ANDROID_ROOT_REPO/.repo:/android/.repo \
+  -e DEVICE=$DEVICE -e HABUILD_DEVICE=$HABUILD_DEVICE \
+  -e VENDOR=$VENDOR \
+  -e FAMILY=$FAMILY \
+  -e ANDROID_VERSION_MAJOR=$ANDROID_VERSION_MAJOR \
+  -e HAVERSION=$HAVERSION \
+  -e PORT_ARCH=$PORT_ARCH \
+  android-env:latest
+```
+Above, folder `$ANDROID_ROOT-userconfig` should be available and it would keep your last command history. Its also a folder
+that would have to have then your `.gitconfig`.
+
+
+## Setting up sources
+
+```bash
+HABUILD_SDK $
+
+cd $ANDROID_ROOT
+
+repo init -u https://github.com/LineageOS/android.git -b $HAVERSION --git-lfs --no-clone-bundle
+
+# Add local manifests
+cd .repo
+git clone https://github.com/sailfishos-sony-nagara/local_manifests.git
+cd -
+
+repo sync
+```
+
+Apply extra patches to LOS:
+```
+HABUILD_SDK $
+
+source build/envsetup.sh
+repopick 423299 423083 410938
+repopick -f 423304
+```
+
+For other patches, same as in the official SFOS build instructions:
+```bash
+HABUILD_SDK $
+
+## if have to reset pulled sources and apply patches from above
+# repo sync -l
+
+hybris-patches/apply-patches.sh --mb
+
+```
