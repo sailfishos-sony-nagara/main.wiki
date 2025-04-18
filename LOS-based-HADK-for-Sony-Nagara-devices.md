@@ -96,3 +96,21 @@ HABUILD_SDK $
 hybris-patches/apply-patches.sh --mb
 
 ```
+
+# Build hybris-hal and droidmedia
+
+```bash
+HABUILD_SDK $
+
+cd $ANDROID_ROOT
+
+# remove out to rebuild without additional android bits
+# pulled by some services below (miniaudiopolicyservice)
+rm -rf out
+
+source build/envsetup.sh
+export USE_CCACHE=1
+
+# build hybris-hal, kernel, and droidmedia
+make -j$(nproc --all) hybris-hal droidmedia
+```
