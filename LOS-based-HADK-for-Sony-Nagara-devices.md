@@ -54,6 +54,7 @@ podman run --rm -it \
   -e ANDROID_VERSION_MAJOR=$ANDROID_VERSION_MAJOR \
   -e HAVERSION=$HAVERSION \
   -e PORT_ARCH=$PORT_ARCH \
+  -e SAILFISH_BUILD=1 \
   android-env:latest
 ```
 Above, folder `$ANDROID_ROOT-userconfig` should be available and it would keep your last command history. Its also a folder
