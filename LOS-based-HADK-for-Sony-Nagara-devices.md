@@ -128,3 +128,31 @@ Until devicetree is fixed, we have to use stock DTB and DTBO.img. For that, run
 ```
 
 Note that it assumes that DTB is in `device/sony/pdx223/dtb/stock.dtb`.
+
+## Setup SB2
+
+Go through chapter 6 of the HADK document. To create tooling and target, in Platform SDK:
+
+```bash
+PLATFORM_SDK $
+
+sdk-assistant create SailfishOS-5.0.0.62 https://releases.sailfishos.org/sdk/targets/Sailfish_OS-5.0.0.62-Sailfish_SDK_Tooling-i486.tar.7z
+sdk-assistant create $VENDOR-$DEVICE-$PORT_ARCH https://releases.sailfishos.org/sdk/targets/Sailfish_OS-5.0.0.62-Sailfish_SDK_Target-aarch64.tar.7z
+```
+
+## Build HAL packages
+
+In PLATFORM_SDK:
+
+```bash
+PLATFORM_SDK $
+
+cd $ANDROID_ROOT
+
+# check that packages are installed and env is OK
+sudo zypper ref
+sudo zypper in kmod pigz atruncate android-tools
+sdk-foreach-su -ly ssu re
+
+rpm/dhd/helpers/build_packages.sh --droid-hal
+```
