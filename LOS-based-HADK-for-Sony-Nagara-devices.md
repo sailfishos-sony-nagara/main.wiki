@@ -116,7 +116,7 @@ export USE_CCACHE=1
 export SAILFISH_BUILD=1
 
 # build hybris-hal, kernel, and droidmedia
-make -j$(nproc --all) hybris-hal droidmedia
+make -j$(nproc --all) hybris-hal droidmedia vendor_dlkmimage
 
 # check kernel
 hybris/mer-kernel-check/mer_verify_kernel_config ./out/target/product/$HABUILD_DEVICE/obj/KERNEL_OBJ/.config
