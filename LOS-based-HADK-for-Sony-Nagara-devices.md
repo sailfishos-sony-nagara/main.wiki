@@ -184,3 +184,74 @@ mv hybris/mw/droidmedia-$DROIDMEDIA_VERSION.tgz hybris/mw/droidmedia-localbuild
 rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
 ```
 
+## Boot images
+
+_fill in_
+
+## Build image
+
+Upload all packages to OBS. After all builds are finished at OBS, build the image using `mic`. This procedure is simplified using the scripts from [main/scripts](https://github.com/sailfishos-sony-nagara/main/tree/main/scripts).
+
+Prepare location for images:
+```bash
+HOST $
+
+cd $ANDROID_ROOT
+
+export RELEASE=5.0.0.62
+mkdir -p releases/$RELEASE
+cd releases/$RELEASE
+```
+
+Next, get KS using `get_ks.sh`:
+
+```bash
+HOST $
+
+# may require few python packages to be installed
+# adjust for your device
+scripts/get_ks.sh https://repo.sailfishos.org/obs/nemo:/devel:/hw:/sony:/nagara/sailfish_latest_aarch64/aarch64/ xqct54
+```
+
+Move obtained `Jolla-@RELEASE@-$DEVICE-@ARCH@.ks` into a folder where you will run `mic`. After that, create image, use the following `mic` command with KS obtained as described above:
+```
+sudo mic create fs --pack-to=sfe-$DEVICE-$RELEASE$EXTRA_NAME.tar.gz --arch=$PORT_ARCH \
+     --tokenmap=ARCH:$PORT_ARCH,RELEASE:$RELEASE,EXTRA_NAME:$EXTRA_NAME,DEVICEMODEL:$DEVICE \
+     --record-pkgs=name,url  --outdir=mic Jolla-@RELEASE@-$DEVICE-@ARCH@.ks
+```
+
+This will fail due to not being `tar.bz2`, but the data for flashing will be there.
+
+To flash, use the "alternative" procedure as described in Sake port:
+
+- Boot into recovery
+- On PC, run `adb root`
+- Check that userdata is /dev/block/sda94: `adb shell ls -l /dev/block/by-name/userdata`
+- If it is, format it: `adb shell mkfs.ext4 /dev/block/sda94`
+- Mount it to `/data`: `adb shell mount -t ext4 /dev/block/sda94 /data`
+- Check that it is mounted: `adb shell df -h`
+- Push your SFOS tar.gz: `adb push sfe-xqct54-4.6.0.15.tar.gz /data/`
+- On device, via adb shell, extract it:
+  ```
+  mkdir -p /data/.stowaways/sailfishos
+  tar --numeric-owner -xvzf /data/sfe-xqct54-4.6.0.15.tar.gz -C /data/.stowaways/sailfishos
+  ```
+- Check that you have files extracted by looking at SFOS root on device: `ls -l /data/.stowaways/sailfishos/`
+- If you want to debug init, on device via adb shell:
+  ```
+  cd /data/.stowaways/sailfishos
+  touch init_enter_debug2
+  chroot .
+  /usr/bin/systemctl mask usb-moded
+  ```
+- Close adb shell
+- Unmount /data: `adb shell umount /data`
+- After that, go from recovery directly to fastbootd (select option "Enter fastboot" in recovery menu on device)
+- In fastbootd, flash hybris-boot, dtbo, vendor_boot:
+  ```
+  fastboot flash dtbo dtbo.img
+  fastboot flash vendor_boot vendor_boot.img
+  fastboot flash boot hybris-boot.img
+  ```
+- Reboot
+
