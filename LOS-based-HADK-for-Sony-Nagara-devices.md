@@ -156,3 +156,31 @@ sdk-foreach-su -ly ssu re
 
 rpm/dhd/helpers/build_packages.sh --droid-hal
 ```
+
+Current issues:
+
+- As we miss /boot mount in fstab, hybris-updater-script is not generated. To work around it, for now, run `touch ./out/target/product/pdx223/hybris-updater-script`
+- In general, it seems that the kernel updates are not currently supported. We don't package vendor_dlkm and its not clear how vendor_boot is updated.
+
+## Build Droidmedia
+
+In PLATFORM_SDK:
+
+```bash
+PLATFORM_SDK $
+
+cd $ANDROID_ROOT
+
+# droidmedia
+DROIDMEDIA_VERSION=$(git --git-dir external/droidmedia/.git describe --tags | sed -r "s/\-/\+/g")
+rpm/dhd/helpers/pack_source_droidmedia-localbuild.sh $DROIDMEDIA_VERSION
+mkdir -p hybris/mw/droidmedia-localbuild/rpm
+(cd hybris/mw/droidmedia-localbuild; git init; git commit --allow-empty -m "initial")
+cp rpm/dhd/helpers/droidmedia-localbuild.spec hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+sed -ie "s/0.0.0/$DROIDMEDIA_VERSION/" hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+sed -ie "s/@PORT_ARCH@/$PORT_ARCH/" hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+sed -ie "s/@DEVICE@/$HABUILD_DEVICE/" hybris/mw/droidmedia-localbuild/rpm/droidmedia.spec
+mv hybris/mw/droidmedia-$DROIDMEDIA_VERSION.tgz hybris/mw/droidmedia-localbuild
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
+```
+
