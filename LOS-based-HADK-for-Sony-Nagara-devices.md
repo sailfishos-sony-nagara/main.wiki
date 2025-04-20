@@ -230,11 +230,11 @@ To flash, use the "alternative" procedure as described in Sake port:
 - If it is, format it: `adb shell mkfs.ext4 /dev/block/sda94`
 - Mount it to `/data`: `adb shell mount -t ext4 /dev/block/sda94 /data`
 - Check that it is mounted: `adb shell df -h`
-- Push your SFOS tar.gz: `adb push sfe-xqct54-4.6.0.15.tar.gz /data/`
+- Push your SFOS tar.gz: `adb push sfe-xqct54-5.0.0.62.tar.gz /data/`
 - On device, via adb shell, extract it:
   ```
   mkdir -p /data/.stowaways/sailfishos
-  tar --numeric-owner -xvzf /data/sfe-xqct54-4.6.0.15.tar.gz -C /data/.stowaways/sailfishos
+  tar --numeric-owner -xvzf /data/sfe-xqct54-5.0.0.62.tar.gz -C /data/.stowaways/sailfishos
   ```
 - Check that you have files extracted by looking at SFOS root on device: `ls -l /data/.stowaways/sailfishos/`
 - If you want to debug init, on device via adb shell:
