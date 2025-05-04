@@ -96,7 +96,7 @@ The used overlays and corresponding APK:
 - CarrierConfigResCommon: product/overlay/CarrierConfig-Platform-Overlay.apk
 - SonyNagaraFrameworksResCommon: not really sure where the data comes from, would have to look into it
 
-# config.fs
+## config.fs
 
 config.fs can be generated from ROM using a script distributed with Lineage sources by running it from the root of source 
 tree as shown below:
@@ -108,6 +108,32 @@ lineage/scripts/config-fs-gen/config-fs-gen.py \
    ~/nagara/stock/root/vendor/etc/group ~/nagara/stock/root/*/etc/fs_config* \
    > device/sony/sm8450-common/config.fs
 ```
+
+## Blobs
+
+Most of the blobs are pulled from Sony. Exception is for display drivers that did not work with Sony provided ones:
+
+```
+# ls -R vendor_overlay 
+vendor_overlay/lib64:
+libdisplayqos.so  libdisplayskuutils.so  libqrtrclient.so  libqseed3.so  librcmask.so  libsdm-colormgr-algo.so  libsdm-color.so  libsdm-disp-vndapis.so  libsdmextension.so  libtestutils.so  libtinyxml2_1.so
+```
+Currently pulled ones were from From Motorola sm8475-common, U1SQS34.52-21-1-10 (see https://github.com/sony-nagara/android_device_sony_sm8450-common/blob/staging/lineage-21/proprietary-files.txt)
+```
+md5sum vendor_overlay/lib64/*
+b80cec18046b3cea75be8fdebc81c8ee  vendor_overlay/lib64/libdisplayqos.so
+58a4c7659e48c05673e5259bec726acb  vendor_overlay/lib64/libdisplayskuutils.so
+4a6aec4cc87a53b87bc88d21974ef4a6  vendor_overlay/lib64/libqrtrclient.so
+b216e501c25f61a923465771ef9b2ccc  vendor_overlay/lib64/libqseed3.so
+cfb0b9bf4f2ef16b67b6f379109e7147  vendor_overlay/lib64/librcmask.so
+84d9525d0ca4c4b1166ddcfc5987f04e  vendor_overlay/lib64/libsdm-colormgr-algo.so
+71c8b76d2586d9be7493dfcfd696b538  vendor_overlay/lib64/libsdm-color.so
+0da55abad4658cc5f8d24bd8c5a4e10e  vendor_overlay/lib64/libsdm-disp-vndapis.so
+95b667322df3b4b5682ab0ff055ddd27  vendor_overlay/lib64/libsdmextension.so
+8d0252112546953c8135e729fa36dbe8  vendor_overlay/lib64/libtestutils.so
+7bd663757210301b5346827568d32269  vendor_overlay/lib64/libtinyxml2_1.so
+```
+
 
 ## Building Lineage
 
