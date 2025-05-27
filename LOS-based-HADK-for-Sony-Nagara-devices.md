@@ -96,6 +96,8 @@ HABUILD_SDK $
 
 hybris-patches/apply-patches.sh --mb
 
+# nagara patches from https://github.com/sailfishos-sony-nagara/main
+/main/patches/apply-patches.sh
 ```
 
 ## Build hybris-hal and droidmedia
@@ -114,6 +116,9 @@ export USE_CCACHE=1
 
 # define env variable to pull in SFOS kernel config
 export SAILFISH_BUILD=1
+
+# init build environment
+breakfast pdx223 userdebug
 
 # build hybris-hal, kernel, and droidmedia
 make -j$(nproc --all) hybris-hal droidmedia vendor_dlkmimage
