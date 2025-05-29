@@ -123,6 +123,11 @@ breakfast pdx223 userdebug
 # build hybris-hal, kernel, and droidmedia
 make -j$(nproc --all) hybris-hal droidmedia vendor_dlkmimage
 
+# inject i18n into system/lib64 and install as a part of droid-hal
+# related issue: https://github.com/sailfishos-sony-nagara/main/issues/18
+make com.android.i18n
+(cd out/target/product/$HABUILD_DEVICE && cp apex/com.android.i18n/lib64/{libandroidicu.so,libicui18n.so,libicuuc.so} system/lib64/)
+
 # check kernel
 hybris/mer-kernel-check/mer_verify_kernel_config ./out/target/product/$HABUILD_DEVICE/obj/KERNEL_OBJ/.config
 ```
