@@ -194,6 +194,38 @@ mv hybris/mw/droidmedia-$DROIDMEDIA_VERSION.tgz hybris/mw/droidmedia-localbuild
 rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
 ```
 
+## Device encryption
+
+Device encryption support is a part of config via https://github.com/sailfishos-open/sailfish-device-encryption-community. Only one module is required from HAL side and to build it, follow instructions at https://github.com/sailfishos-open/hwcrypt/tree/keystore2 
+(keystore2 branch).
+
+## Fingerprint support
+
+Support is based on https://github.com/sailfishos-open/sailfish-fpd-community. Several packages are a part of OBS build. On HAL side,
+only hybris library is needed. For that
+
+```sh
+HABUILD_SDK $
+git clone https://github.com/sailfishos-open/sailfish-fpd-community.git hybris/mw/sailfish-fpd-community
+source build/envsetup.sh
+export USE_CCACHE=1
+lunch aosp_$DEVICE-user
+make libbiometry_fp_api fake_crypt
+hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh
+```
+
+In PLATFORM_SDK
+
+```sh
+cd $ANDROID_ROOT
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-biometry-fp.spec 
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-fake-crypt.spec
+```
+
+After that, add packages to OBS.
+
+
+
 ## Boot images
 
 _fill in_
