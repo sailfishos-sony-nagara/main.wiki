@@ -194,6 +194,26 @@ mv hybris/mw/droidmedia-$DROIDMEDIA_VERSION.tgz hybris/mw/droidmedia-localbuild
 rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droidmedia-localbuild
 ```
 
+## Keystore2 helper
+
+Keystore2 utility from https://github.com/sailfishos-sony-nagara/keystore_early_boot
+
+```sh
+HABUILD_SDK $
+git clone https://github.com/sailfishos-sony-nagara/keystore_early_boot.git hybris/mw/keystore_early_boot
+make keystore_early_boot
+hybris/mw/keystore_early_boot/rpm/copy-hal.sh
+```
+
+In PLATFORM_SDK
+
+```sh
+cd $ANDROID_ROOT
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/keystore_early_boot --spec=rpm/droid-keystore-early-boot.spec
+```
+
+After that, add package to OBS.
+
 ## Device encryption
 
 Device encryption support is a part of config via https://github.com/sailfishos-open/sailfish-device-encryption-community. Only one module is required from HAL side and to build it, follow instructions at https://github.com/sailfishos-open/hwcrypt/tree/keystore2 
@@ -207,9 +227,6 @@ only hybris library is needed. For that
 ```sh
 HABUILD_SDK $
 git clone https://github.com/sailfishos-open/sailfish-fpd-community.git hybris/mw/sailfish-fpd-community
-source build/envsetup.sh
-export USE_CCACHE=1
-lunch aosp_$DEVICE-user
 make libbiometry_fp_api fake_crypt
 hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh
 ```
