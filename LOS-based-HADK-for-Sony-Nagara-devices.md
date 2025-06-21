@@ -174,9 +174,6 @@ Current issues:
 
 ## Build Droidmedia
 
-Camera support became available with https://github.com/sailfishos/droidmedia/pull/130 . As soon as this PR is merged,
-we can use upstream Droidmedia. For now, use either that proposed code or the same code from https://github.com/sailfishos-sony-nagara/droidmedia/tree/nagara (nagara branch)
-
 In PLATFORM_SDK:
 
 ```bash
