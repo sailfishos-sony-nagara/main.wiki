@@ -324,6 +324,5 @@ To flash, use the "alternative" procedure as described in Sake port:
   fastboot flash vendor_boot vendor_boot.img
   fastboot flash boot hybris-boot.img
   ```
-- You may have to update vendor_dlkm as well, but that is trickier as you need to be in fastbootd for that
 - Reboot
 
