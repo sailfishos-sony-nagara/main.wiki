@@ -121,7 +121,7 @@ export SAILFISH_BUILD=1
 breakfast pdx223 userdebug
 
 # build hybris-hal, kernel, and droidmedia
-make -j$(nproc --all) hybris-hal droidmedia vendor_dlkmimage
+make -j$(nproc --all) hybris-hal droidmedia vendor_dlkmimage dtboimage
 
 # inject i18n into system/lib64 and install as a part of droid-hal
 # related issue: https://github.com/sailfishos-sony-nagara/main/issues/18
@@ -167,10 +167,22 @@ sdk-foreach-su -ly ssu re
 rpm/dhd/helpers/build_packages.sh --droid-hal
 ```
 
+## Kernel
+
 Current issues:
 
 - As we miss /boot mount in fstab, hybris-updater-script is not generated. To work around it, for now, run `touch ./out/target/product/pdx223/hybris-updater-script`
-- In general, it seems that the kernel updates are not currently supported. We don't package vendor_dlkm and its not clear how vendor_boot is updated.
+- In general, it seems that the kernel updates are not currently supported. Its not clear how vendor_boot is updated.
+
+For vendor_dlkm, in PLATFORM_SDK
+```
+cd $ANDROID_ROOT
+git clone https://github.com/sailfishos-sony-nagara/droid-hal-vendor-dlkm.git hybris/mw/droid-hal-vendor-dlkm
+hybris/mw/droid-hal-vendor-dlkm/rpm/copy-hal.sh
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droid-hal-vendor-dlkm --spec=rpm/$HABUILD_DEVICE.spec
+```
+
+After that, update OBS packages in droid-hal-nagara.
 
 ## Build Droidmedia
 
