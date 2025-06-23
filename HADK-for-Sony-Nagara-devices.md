@@ -1,3 +1,5 @@
+This HADK describes how to build Sailfish for Nagara using Lineage 21 as a base.
+
 This is based on earlier AOSP HADK and SFOS HADK documents.
 
 ## Environment variables in .hadk.env
