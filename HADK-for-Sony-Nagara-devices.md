@@ -256,11 +256,6 @@ rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spe
 After that, add packages to OBS.
 
 
-
-## Boot images
-
-_fill in_
-
 ## Build image
 
 Upload all packages to OBS. After all builds are finished at OBS, build the image using `mic`. This procedure is simplified using the scripts from [main/scripts](https://github.com/sailfishos-sony-nagara/main/tree/main/scripts).
