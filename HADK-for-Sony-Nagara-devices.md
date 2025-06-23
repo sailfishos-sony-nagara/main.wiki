@@ -295,6 +295,8 @@ sudo mic create fs --pack-to=sfe-$DEVICE-$RELEASE$EXTRA_NAME.tar.gz --arch=$PORT
 
 This will fail due to not being `tar.bz2`, but the data for flashing will be there. Note that having `tar.bz2` would allow you to make full ZIP, but Lineage recovery used later cannot unpack `bz2` archives. So, it makes sense currently to build `tar.gz` version.
 
+## Flashing
+
 To flash, use the "alternative" procedure as described in Sake port:
 
 - Boot into recovery
