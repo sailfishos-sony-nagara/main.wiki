@@ -1,3 +1,7 @@
+**This is archived copy of older HADK**
+
+This HADK describes how to build SFOS based on AOSP base. Note that it has not been made to work properly.
+
 This is based on https://docs.sailfishos.org/Develop/HW_Adaptation/Sailfish_X_Xperia_Android_13_Build_and_Flash and adjusted for Nagara platform.
 
 ## Environment variables in .hadk.env
