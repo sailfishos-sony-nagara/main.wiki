@@ -288,12 +288,12 @@ scripts/get_ks.sh https://repo.sailfishos.org/obs/nemo:/devel:/hw:/sony:/nagara/
 
 Move obtained `Jolla-@RELEASE@-$DEVICE-@ARCH@.ks` into a folder where you will run `mic`. After that, create image, use the following `mic` command with KS obtained as described above:
 ```
-sudo mic create fs --pack-to=sfe-$DEVICE-$RELEASE$EXTRA_NAME.tar.bz2 --arch=$PORT_ARCH \
+sudo mic create fs --pack-to=sfe-$DEVICE-$RELEASE$EXTRA_NAME.tar.gz --arch=$PORT_ARCH \
      --tokenmap=ARCH:$PORT_ARCH,RELEASE:$RELEASE,EXTRA_NAME:$EXTRA_NAME,DEVICEMODEL:$DEVICE \
      --record-pkgs=name,url  --outdir=mic Jolla-@RELEASE@-$DEVICE-@ARCH@.ks
 ```
 
-This will fail due to not being `tar.bz2`, but the data for flashing will be there.
+This will fail due to not being `tar.bz2`, but the data for flashing will be there. Note that having `tar.bz2` would allow you to make full ZIP, but Lineage recovery used later cannot unpack `bz2` archives. So, it makes sense currently to build `tar.gz` version.
 
 To flash, use the "alternative" procedure as described in Sake port:
 
