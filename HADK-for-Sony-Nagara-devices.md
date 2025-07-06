@@ -181,6 +181,11 @@ For vendor_dlkm, in PLATFORM_SDK
 cd $ANDROID_ROOT
 git clone https://github.com/sailfishos-sony-nagara/droid-hal-vendor-dlkm.git hybris/mw/droid-hal-vendor-dlkm
 hybris/mw/droid-hal-vendor-dlkm/rpm/copy-hal.sh
+
+# install kernel into local repo (needs to be done only once, later will be updated automatically)
+sdk-assistant -y maintain $VENDOR-$DEVICE-$PORT_ARCH zypper -n --plus-repo $ANDROID_ROOT/droid-local-repo/$DEVICE install --allow-unsigned-rpm droid-hal-$HABUILD_DEVICE-kernel
+
+# build package
 rpm/dhd/helpers/build_packages.sh --build=hybris/mw/droid-hal-vendor-dlkm --spec=rpm/$HABUILD_DEVICE.spec
 ```
 
