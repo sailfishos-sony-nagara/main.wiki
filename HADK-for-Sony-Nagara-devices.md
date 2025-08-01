@@ -330,3 +330,22 @@ To flash, use the "alternative" procedure as described in Sake port:
   ```
 - Reboot
 
+Troubleshooting notes:
+
+If your adb push suddenly disconnects, check whether you also have the following dmesg message
+```
+[  103.478690] dwc3 a600000.dwc3: request 0000000000000000 was not queued to ep0out
+[  103.478750] android_work: sent uevent USB_STATE=DISCONNECTED
+[  103.479553] read descriptors
+[  103.479560] read strings
+[  103.479765] init: processing action (sys.usb.config=adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/system/etc/init/hw/init.rc:210)
+[  103.480069] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/system/etc/init/hw/init.rc:213) took 0ms and failed: symlink() failed: File exists
+[  103.502628] dwc3 a600000.dwc3: Set IRQ thread:irq/338-dwc3 pid:462 to SCHED_NORMAL prio
+```
+
+If you do, you can push the file with throttling it by `pv`:
+
+```
+pv -L 5000k sfe-xqct54-5.0.0.62.tar.gz | adb shell 'cat > /data/sfos.tar.gz'
+```
+
