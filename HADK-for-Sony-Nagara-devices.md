@@ -123,7 +123,7 @@ export SAILFISH_BUILD=1
 breakfast pdx223 userdebug
 
 # build hybris-hal, kernel, and droidmedia
-make -j$(nproc --all) hybris-hal droidmedia vendor_dlkmimage vendorbootimage dtboimage
+make -j$(nproc --all) hybris-hal droidmedia vendor_dlkmimage vendorbootimage dtboimage audio.hidl_compat.default
 
 # inject i18n into system/lib64 and install as a part of droid-hal
 # related issue: https://github.com/sailfishos-sony-nagara/main/issues/18
