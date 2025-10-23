@@ -137,25 +137,43 @@ cfb0b9bf4f2ef16b67b6f379109e7147  vendor_overlay/lib64/librcmask.so
 
 ## Building Lineage
 
+These instructions are intended for building Lineage 21 for Nagara based on the port made for a base of Sailfish port. 
+
+If you want to extract blobs, use instructions in https://github.com/sailfishos-sony-nagara/main/wiki/Extracting-data-from-stock-ROM first and mount them locally to be able to use in Android build environment. One option is to use scripts for unsin, extracting super partition and mounting it with overlay (scripts folder in [main](https://github.com/sailfishos-sony-nagara/main)).
+
 Setup build environment. You can use [Dockerfile](https://github.com/sailfishos-sony-nagara/main/tree/main/android-build) or follow
-https://wiki.lineageos.org/devices/pdx234/build/ instructions
-
-In Android build environment, setup sources as described in https://wiki.lineageos.org/devices/pdx234/build/ until you get to device-specific code. Instead of that, clone the following repos in your Lineage source root:
+https://wiki.lineageos.org/devices/pdx234/build/ instructions. When using Docker file, you could use something similar to
 
 ```
-git clone https://github.com/rinigus/android_device_sony_pdx223 device/sony/pdx223
-git clone https://github.com/rinigus/android_device_sony_sm8450-common device/sony/sm8450-common
+podman run --rm -it -v `pwd`:/android -v ~/nagara/stock/root:/stock -v ../lineage-root:/root android-env:latest
 ```
 
-Get kernel, kernel modules, and device trees from https://github.com/sony-nagara . Put them into expected location.
+when running in the folder where you want to keep your Android sources. Adjust folders as needed and drop arguments if no blob extraction is required.
 
-To extract blobs, use instructions in https://github.com/sailfishos-sony-nagara/main/wiki/Extracting-data-from-stock-ROM and mount it in your Android environment in such way that you could extract them by running 
+In Android build environment, setup sources as described in https://wiki.lineageos.org/devices/pdx234/build/ until you get to device-specific code. Example commands to use:
 
+```bash
+repo init -u https://github.com/LineageOS/android.git -b lineage-21.0 --git-lfs --no-clone-bundle
+
+# Add local manifests
+mkdir .repo/local_manifests
+cd .repo/local_manifests
+wget https://raw.githubusercontent.com/sailfishos-sony-nagara/local_manifests/refs/heads/main/nagara.xml
+cd -
+
+repo sync
+
+# init env
+source build/envsetup.sh
+export HABUILD_DEVICE=pdx223
 ```
-cd device/sony/pdx223 && ./extract-files.sh /stock
-```
 
-or similar.
+If you want to extract blobs, and assuming that they are mounted in `/stock` in your Android environment: 
+
+```bash
+# for blobs extraction
+(rm -rf vendor/sony/$HABUILD_DEVICE/* vendor/sony/sm8450-common/* && cd device/sony/$HABUILD_DEVICE && ./extract-files.sh /stock)
+```
 
 Before building, get the patches:
 
@@ -164,12 +182,8 @@ repopick 423299 423083 410938
 repopick -f 423304
 ```
 
-Add stock dtb to device/sony/pdx223/dtb/stock.dtb (current device tree doesn't work). 
-
 Then build with
 
 ```
-breakfast pdx223 userdebug && m && /bin/bash -c "(out/host/linux-x86/bin/mkbootimg --dtb device/sony/pdx223/dtb/stock.dtb --base 0x00000000 --pagesize 4096 --vendor_cmdline \"video=vfb:640x400,bpp=32,memsize=3072000 androidboot.selinux=permissive avc.debug=0 audit=0 buildproduct=pdx223 bootconfig printk.devkmsg=on printk.always_kmsg_dump printk.ratelimit=0\" --vendor_bootconfig out/target/product/pdx223/vendor-bootconfig.img --header_version 4 --vendor_ramdisk out/target/product/pdx223/obj/PACKAGING/vendor_boot_intermediates/vendor_ramdisk.cpio.lz4  --vendor_boot out/target/product/pdx223/vendor_boot.img ) && (size=\$(for i in out/target/product/pdx223/vendor_boot.img; do stat -c \"%s\" \"\$i\" | tr -d '\\n'; echo +; done; echo 0); total=\$(( \$( echo \"\$size\" ) )); printname=\$(echo -n \"out/target/product/pdx223/vendor_boot.img\" | tr \" \" +); maxsize=\$((0x6000000)); if [ \"\$total\" -gt \"\$maxsize\" ]; then echo \"error: \$printname too large (\$total > \$maxsize)\"; false; elif [ \"\$total\" -gt \$((maxsize - 32768)) ]; then echo \"WARNING: \$printname approaching size limit (\$total now; limit \$maxsize)\"; fi ) && (out/host/linux-x86/bin/avbtool add_hash_footer            --image out/target/product/pdx223/vendor_boot.img           --partition_size 0x6000000         --partition_name vendor_boot            --prop com.android.build.vendor_boot.fingerprint:\$(cat out/target/product/pdx223/build_fingerprint.txt) )"
+breakfast pdx223 userdebug && m 
 ```
-
-When flashing, keep DTBO.img as it is from stock.
