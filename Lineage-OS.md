@@ -179,7 +179,7 @@ Before building, get the patches:
 
 ```
 repopick 423299 423083 410938
-repopick -f 423304
+repopick -f 423304 419385
 ```
 
 Then build with
