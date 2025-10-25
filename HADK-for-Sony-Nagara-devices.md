@@ -179,7 +179,6 @@ Current issues:
 For vendor_dlkm, in PLATFORM_SDK
 ```
 cd $ANDROID_ROOT
-git clone https://github.com/sailfishos-sony-nagara/droid-hal-vendor-dlkm.git hybris/mw/droid-hal-vendor-dlkm
 hybris/mw/droid-hal-vendor-dlkm/rpm/copy-hal.sh
 
 # install kernel into local repo (needs to be done only once, later will be updated automatically)
@@ -219,7 +218,6 @@ Keystore2 utility from https://github.com/sailfishos-sony-nagara/keystore_early_
 
 ```sh
 HABUILD_SDK $
-git clone https://github.com/sailfishos-sony-nagara/keystore_early_boot.git hybris/mw/keystore_early_boot
 make keystore_early_boot
 hybris/mw/keystore_early_boot/rpm/copy-hal.sh
 ```
@@ -245,7 +243,6 @@ only hybris library is needed. For that
 
 ```sh
 HABUILD_SDK $
-git clone https://github.com/sailfishos-open/sailfish-fpd-community.git hybris/mw/sailfish-fpd-community
 make libbiometry_fp_api fake_crypt
 hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh
 ```
