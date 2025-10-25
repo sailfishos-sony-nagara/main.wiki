@@ -244,7 +244,7 @@ hybris/mw/hwcrypt/rpm/copy-hal.sh
 and in SDK:
 
 ```sh
-rpm/dhd/helpers/build_packages.sh --build=hybris/mw/hwcrypt --spec=rpm/droid-hwcrypt.spec --do-not-install
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/hwcrypt --spec=rpm/droid-hwcrypt.spec
 ```
 
 
