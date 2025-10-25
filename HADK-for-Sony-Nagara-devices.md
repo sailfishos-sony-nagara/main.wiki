@@ -233,8 +233,20 @@ After that, add package to OBS.
 
 ## Device encryption
 
-Device encryption support is a part of config via https://github.com/sailfishos-open/sailfish-device-encryption-community. Only one module is required from HAL side and to build it, follow instructions at https://github.com/sailfishos-open/hwcrypt/tree/keystore2 
-(keystore2 branch).
+Device encryption support is a part of config via https://github.com/sailfishos-open/sailfish-device-encryption-community. Only one module is required from HAL side and to build it:
+
+```sh
+HABUILD_SDK $
+make hwcrypt
+hybris/mw/hwcrypt/rpm/copy-hal.sh
+```
+
+and in SDK:
+
+```sh
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/hwcrypt --spec=rpm/droid-hwcrypt.spec --do-not-install
+```
+
 
 ## Fingerprint support
 
