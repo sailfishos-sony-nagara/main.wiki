@@ -1,27 +1,56 @@
 
-Below are some Lineage porting notes that maybe important at some stage later
+## Building Lineage
 
-## Device specific configuration - Yodo example
+These instructions are intended for building Lineage 21 for Nagara. This Lineage 21 port is developed to serve as a base for Sailfish port. 
 
-There is no Lineage OS port for Xperia Nagara. If we want to make one, here are the repositories that were needed for Yodo.
+If you want to extract blobs, use instructions in https://github.com/sailfishos-sony-nagara/main/wiki/Extracting-data-from-stock-ROM first and mount them locally to be able to use in Android build environment. One option is to use scripts for unsin, extracting super partition and mounting it with overlay (scripts folder in [main](https://github.com/sailfishos-sony-nagara/main)).
 
-- [GitHub - LineageOS/android_device_sony_pdx234](https://github.com/LineageOS/android_device_sony_pdx234)
-  
-  - [GitHub - LineageOS/android_device_sony_sm8550-common](https://github.com/LineageOS/android_device_sony_sm8550-common) 
-    
-    - [GitHub - LineageOS/android_hardware_sony](https://github.com/LineageOS/android_hardware_sony) Seems like generic Sony hw repo
-    
-    - [GitHub - LineageOS/android_kernel_sony_sm8550](https://github.com/LineageOS/android_kernel_sony_sm8550)
-    
-    - [GitHub - LineageOS/android_kernel_sony_sm8550-devicetrees](https://github.com/LineageOS/android_kernel_sony_sm8550-devicetrees)
-    
-    - [GitHub - LineageOS/android_kernel_sony_sm8550-modules](https://github.com/LineageOS/android_kernel_sony_sm8550-modules)
-    
-    - vendor/sony/sm8550-common/BoardConfigVendor.mk
-  
-  - vendor/sony/pdx234/BoardConfigVendor.mk
+Setup build environment. You can use [Dockerfile](https://github.com/sailfishos-sony-nagara/main/tree/main/android-build) or follow
+https://wiki.lineageos.org/devices/pdx234/build/ instructions. When using Docker file, you could use something similar to
 
-Tracked using lineage.dependencies and includes in BoardConfig.mk
+```
+podman run --rm -it -v `pwd`:/android -v ~/nagara/stock/root:/stock -v ../lineage-root:/root android-env:latest
+```
+
+when running in the folder where you want to keep your Android sources. Adjust folders as needed and drop arguments if no blob extraction is required.
+
+In Android build environment, setup sources as described in https://wiki.lineageos.org/devices/pdx234/build/ until you get to device-specific code. Example commands to use:
+
+```bash
+repo init -u https://github.com/LineageOS/android.git -b lineage-21.0 --git-lfs --no-clone-bundle
+
+# Add local manifests
+mkdir .repo/local_manifests
+cd .repo/local_manifests
+wget https://raw.githubusercontent.com/sailfishos-sony-nagara/local_manifests/refs/heads/main/nagara.xml
+cd -
+
+repo sync
+
+# init env
+source build/envsetup.sh
+export HABUILD_DEVICE=pdx223
+```
+
+If you want to extract blobs, and assuming that they are mounted in `/stock` in your Android environment: 
+
+```bash
+# for blobs extraction
+(rm -rf vendor/sony/$HABUILD_DEVICE/* vendor/sony/sm8450-common/* && cd device/sony/$HABUILD_DEVICE && ./extract-files.sh /stock)
+```
+
+Before building, get the patches:
+
+```
+repopick 423299 423083 410938
+repopick -f 423304 419385
+```
+
+Then build with
+
+```
+breakfast pdx223 userdebug && m 
+```
 
 ## What is available via Sony
 
@@ -132,58 +161,4 @@ cfb0b9bf4f2ef16b67b6f379109e7147  vendor_overlay/lib64/librcmask.so
 95b667322df3b4b5682ab0ff055ddd27  vendor_overlay/lib64/libsdmextension.so
 8d0252112546953c8135e729fa36dbe8  vendor_overlay/lib64/libtestutils.so
 7bd663757210301b5346827568d32269  vendor_overlay/lib64/libtinyxml2_1.so
-```
-
-
-## Building Lineage
-
-These instructions are intended for building Lineage 21 for Nagara based on the port made for a base of Sailfish port. 
-
-If you want to extract blobs, use instructions in https://github.com/sailfishos-sony-nagara/main/wiki/Extracting-data-from-stock-ROM first and mount them locally to be able to use in Android build environment. One option is to use scripts for unsin, extracting super partition and mounting it with overlay (scripts folder in [main](https://github.com/sailfishos-sony-nagara/main)).
-
-Setup build environment. You can use [Dockerfile](https://github.com/sailfishos-sony-nagara/main/tree/main/android-build) or follow
-https://wiki.lineageos.org/devices/pdx234/build/ instructions. When using Docker file, you could use something similar to
-
-```
-podman run --rm -it -v `pwd`:/android -v ~/nagara/stock/root:/stock -v ../lineage-root:/root android-env:latest
-```
-
-when running in the folder where you want to keep your Android sources. Adjust folders as needed and drop arguments if no blob extraction is required.
-
-In Android build environment, setup sources as described in https://wiki.lineageos.org/devices/pdx234/build/ until you get to device-specific code. Example commands to use:
-
-```bash
-repo init -u https://github.com/LineageOS/android.git -b lineage-21.0 --git-lfs --no-clone-bundle
-
-# Add local manifests
-mkdir .repo/local_manifests
-cd .repo/local_manifests
-wget https://raw.githubusercontent.com/sailfishos-sony-nagara/local_manifests/refs/heads/main/nagara.xml
-cd -
-
-repo sync
-
-# init env
-source build/envsetup.sh
-export HABUILD_DEVICE=pdx223
-```
-
-If you want to extract blobs, and assuming that they are mounted in `/stock` in your Android environment: 
-
-```bash
-# for blobs extraction
-(rm -rf vendor/sony/$HABUILD_DEVICE/* vendor/sony/sm8450-common/* && cd device/sony/$HABUILD_DEVICE && ./extract-files.sh /stock)
-```
-
-Before building, get the patches:
-
-```
-repopick 423299 423083 410938
-repopick -f 423304 419385
-```
-
-Then build with
-
-```
-breakfast pdx223 userdebug && m 
 ```
