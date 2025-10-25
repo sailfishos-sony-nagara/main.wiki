@@ -86,7 +86,7 @@ HABUILD_SDK $
 
 source build/envsetup.sh
 repopick 423299 423083 410938
-repopick -f 423304
+repopick -f 423304 419385
 ```
 
 For other patches, same as in the official SFOS build instructions:
