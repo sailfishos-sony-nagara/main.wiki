@@ -82,7 +82,7 @@ cd -
 
 To simplify downloading of sources, their update, and application of all required patches, use [sync-sources.sh](https://github.com/sailfishos-sony-nagara/main/blob/main/scripts/sync-sources.sh) script in this project:
 
-```
+```bash
 HABUILD_SDK $
 
 # if main is mounted in /main
