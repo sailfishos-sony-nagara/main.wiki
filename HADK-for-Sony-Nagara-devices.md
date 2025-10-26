@@ -157,11 +157,6 @@ rpm/dhd/helpers/build_packages.sh --droid-hal
 
 ## Kernel
 
-Current issues:
-
-- As we miss /boot mount in fstab, hybris-updater-script is not generated. To work around it, for now, run `touch ./out/target/product/pdx223/hybris-updater-script`
-- In general, it seems that the kernel updates are not currently supported. Its not clear how vendor_boot is updated.
-
 For vendor_dlkm, in PLATFORM_SDK
 ```
 cd $ANDROID_ROOT
@@ -327,6 +322,8 @@ To flash, use the "alternative" procedure as described in Sake port:
 
 ## Troubleshooting notes
 
+### ADB disconnects
+
 If your adb push suddenly disconnects, check whether you also have the following dmesg message
 ```
 [  103.478690] dwc3 a600000.dwc3: request 0000000000000000 was not queued to ep0out
@@ -344,3 +341,6 @@ If you do, you can push the file with throttling it by `pv`:
 pv -L 5000k sfe-xqct54-5.0.0.62.tar.gz | adb shell 'cat > /data/sfos.tar.gz'
 ```
 
+### DHD tries to add hybris-updater-script
+
+Upstream DHD ignores if `installable_zip` is set to zero (see https://github.com/mer-hybris/droid-hal-device/pull/345 for a fix) and tries to add hybris-updater-script. As we miss /boot mount in fstab, hybris-updater-script is not generated (see hybris/hybris-boot/Android.mk). To work around it, when using upstream DHD, run `touch ./out/target/product/pdx223/hybris-updater-script` before packaging Droid HAL.
