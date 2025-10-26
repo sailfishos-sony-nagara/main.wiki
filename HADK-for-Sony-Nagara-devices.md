@@ -85,6 +85,7 @@ To simplify downloading of sources, their update, and application of all require
 ```
 HABUILD_SDK $
 
+# if main is mounted in /main
 /main/scripts/sync-sources.sh
 ```
 
@@ -158,7 +159,7 @@ rpm/dhd/helpers/build_packages.sh --droid-hal
 ## Kernel
 
 For vendor_dlkm, in PLATFORM_SDK
-```
+```bash
 cd $ANDROID_ROOT
 hybris/mw/droid-hal-vendor-dlkm/rpm/copy-hal.sh
 
@@ -277,7 +278,7 @@ scripts/get_ks.sh https://repo.sailfishos.org/obs/nemo:/devel:/hw:/sony:/nagara/
 ```
 
 Move obtained `Jolla-@RELEASE@-$DEVICE-@ARCH@.ks` into a folder where you will run `mic`. After that, create image, use the following `mic` command with KS obtained as described above:
-```
+```bash
 sudo mic create fs --pack-to=sfe-$DEVICE-$RELEASE$EXTRA_NAME.tar.gz --arch=$PORT_ARCH \
      --tokenmap=ARCH:$PORT_ARCH,RELEASE:$RELEASE,EXTRA_NAME:$EXTRA_NAME,DEVICEMODEL:$DEVICE \
      --record-pkgs=name,url  --outdir=mic Jolla-@RELEASE@-$DEVICE-@ARCH@.ks
@@ -303,7 +304,7 @@ To flash, use the "alternative" procedure as described in Sake port:
   ```
 - Check that you have files extracted by looking at SFOS root on device: `ls -l /data/.stowaways/sailfishos/`
 - If you want to debug init, on device via adb shell:
-  ```
+  ```bash
   cd /data/.stowaways/sailfishos
   touch init_enter_debug2
   chroot .
@@ -313,7 +314,7 @@ To flash, use the "alternative" procedure as described in Sake port:
 - Unmount /data: `adb shell umount /data`
 - After that, go from recovery directly to fastbootd (select option "Enter fastboot" in recovery menu on device)
 - In fastbootd, flash hybris-boot, dtbo, vendor_boot:
-  ```
+  ```bash
   fastboot flash dtbo dtbo.img
   fastboot flash vendor_boot vendor_boot.img
   fastboot flash boot hybris-boot.img
@@ -337,7 +338,7 @@ If your adb push suddenly disconnects, check whether you also have the following
 
 If you do, you can push the file with throttling it by `pv`:
 
-```
+```bash
 pv -L 5000k sfe-xqct54-5.0.0.62.tar.gz | adb shell 'cat > /data/sfos.tar.gz'
 ```
 
