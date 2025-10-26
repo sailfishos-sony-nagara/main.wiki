@@ -52,6 +52,71 @@ Then build with
 breakfast pdx223 userdebug && m 
 ```
 
+## Flashing the Build
+
+This build uses `fastboot` in fastbootD mode for flashing. **You must unlock the bootloader before proceeding.** Refer to your device's documentation for bootloader unlocking instructions.
+
+### Prerequisites
+- Unlocked bootloader
+- USB cable for PC connection
+- fastboot installed on your PC
+- Stock firmware images (backup, in case of failure)
+
+### Entering fastbootD Mode
+Boot into recovery and select the option to enter Fastboot or FastbootD. All flashing operations must be performed in fastbootD mode using the images built as part of LineageOS.
+
+### Flashing Steps
+
+1. **Flash LineageOS Recovery**
+   
+   Run the following command on your PC:
+```bash
+   fastboot flash recovery recovery.img
+```
+   After flashing, shut down the device and boot into recovery. You should see the LineageOS logo instead of the stock recovery.
+
+2. **Perform Factory Reset**
+   
+   In recovery, perform a full factory reset/wipe data.
+
+3. **Flash System Partitions**
+   
+   In recovery, switch to fastbootD mode. Then flash vbmeta with disabled verification:
+```bash
+   fastboot flash --disable-verity --disable-verification vbmeta vbmeta.img
+```
+   
+   Continue flashing all required partitions:
+```bash
+   fastboot flash odm odm.img
+   fastboot flash product product.img
+   fastboot flash system_ext system_ext.img
+   fastboot flash system system.img
+   fastboot flash vendor vendor.img
+   fastboot flash vendor_dlkm vendor_dlkm.img
+   fastboot flash boot boot.img
+   fastboot flash vendor_boot vendor_boot.img
+```
+
+Right now we don't flash DTBO as we use the same DTBO as the stock. Later, when switching to source-built DTBO, DTBO will have to be flashed as well.
+
+4. **Reboot**
+   
+   Reboot the device. It should boot into LineageOS.
+
+### Troubleshooting
+
+**Boot Loop Recovery:**
+If you encounter a boot loop, you can interrupt it by:
+- Keep USB cable plugged into your PC and hold Volume UP while the device reboots
+- The device will enter fastboot mode (indicated by blue LED and blank screen)
+- Unplug USB to shut down the device
+
+If recovery fails, you may need to reflash stock firmware using newflasher or official Sony flash tools.
+
+**Important:** Keep stock firmware images readily available before starting the flashing process.
+
+
 ## What is available via Sony
 
 * Device trees: [GitHub - sonyxperiadev/kernel-copyleft-dts](https://github.com/sonyxperiadev/kernel-copyleft-dts)
