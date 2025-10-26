@@ -99,6 +99,9 @@ HABUILD_SDK $
 
 cd $ANDROID_ROOT
 
+# setup environment
+source build/envsetup.sh
+
 # remove out to rebuild without additional android bits
 # pulled by some services below (miniaudiopolicyservice)
 rm -rf out
