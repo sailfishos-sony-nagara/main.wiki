@@ -76,31 +76,21 @@ repo init -u https://github.com/LineageOS/android.git -b $HAVERSION --git-lfs --
 cd .repo
 git clone https://github.com/sailfishos-sony-nagara/local_manifests.git
 cd -
-
-repo sync
 ```
 
-Apply extra patches to LOS:
+## Download or sync sources
+
+To simplify downloading of sources, their update, and application of all required patches, use [sync-sources.sh](https://github.com/sailfishos-sony-nagara/main/blob/main/scripts/sync-sources.sh) script in this project:
+
 ```
 HABUILD_SDK $
 
-source build/envsetup.sh
-repopick 423299 423083 410938
-repopick -f 423304 419385
+/main/scripts/sync-sources.sh
 ```
 
-For other patches, same as in the official SFOS build instructions:
-```bash
-HABUILD_SDK $
+where it is assumed that you gave mounted [main](https://github.com/sailfishos-sony-nagara/main) at root of your environment. Adjust the path as needed.
 
-## if have to reset pulled sources and apply patches from above
-# repo sync -l
-
-hybris-patches/apply-patches.sh --mb
-
-# nagara patches from https://github.com/sailfishos-sony-nagara/main
-/main/patches/apply-patches.sh
-```
+See the script [sync-sources.sh](https://github.com/sailfishos-sony-nagara/main/blob/main/scripts/sync-sources.sh) if you want to make the same operations manually.
 
 ## Build hybris-hal and droidmedia
 
