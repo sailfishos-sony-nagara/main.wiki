@@ -332,7 +332,7 @@ To flash, use the "alternative" procedure as described in Sake port:
   ```
 - Reboot
 
-Troubleshooting notes:
+## Troubleshooting notes
 
 If your adb push suddenly disconnects, check whether you also have the following dmesg message
 ```
