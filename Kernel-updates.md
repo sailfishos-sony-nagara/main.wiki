@@ -14,7 +14,7 @@ Kernel sources merged till copyleft version [64.2.A.2.258](https://github.com/so
 
 Kernel modules merged till copyleft version [64.2.A.2.235](https://github.com/sony-nagara/copyleft-sources/commit/0414f15234eaef53cebc81bcb5d0b0ca45a83a17)
 
-## Merging kernel source
+## Merging kernel source with copyleft
 
 Kernel source is relatively straightforward. For merging with LOS21 repo, just merge on top of our kernel sources. 
 
@@ -29,7 +29,7 @@ bash merge-script.sh
 
 As a result, changes will be copied to `/lineage/kernel/sony/sm8450` source tree. Enter these sources and examine changes via `git diff`. If all fits, commit them as usual. See find-archive-matches.py script docs for further details.
 
-## Merging kernel modules
+## Merging kernel modules with copyleft
 
 Similar scheme works for kernel modules. Difference is due to the way modules are packaged in a single repository in Lineage. So, when updating modules from audio-kernel, for example, we first have to find which repository and which version is used in sm8450-modules.
 
