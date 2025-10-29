@@ -28,3 +28,25 @@ bash merge-script.sh
 ```
 
 As a result, changes will be copied to `/lineage/kernel/sony/sm8450` source tree. Enter these sources and examine changes via `git diff`. If all fits, commit them as usual. See find-archive-matches.py script docs for further details.
+
+## Merging kernel modules
+
+Similar scheme works for kernel modules. Difference is due to the way modules are packaged in a single repository in Lineage. So, when updating modules from audio-kernel, for example, we first have to find which repository and which version is used in sm8450-modules.
+
+In case of audio-kernel, we have to get to https://github.com/LineageOS/android_kernel_qcom_sm8450-modules/tree/lineage-20/qcom/opensource/audio-kernel and check in its commits for relevan information. For example, right now, the last commit message was 
+"Merge tag 'LA.VENDOR.1.0.r1-27300-WAIPIO.QSSI15.0' of https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/audio-kernel-ar into lineage-20". So, we go on and get that version:
+
+```sh
+git clone https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/audio-kernel-ar.git
+cd audio-kernel-ar
+git checkout LA.VENDOR.1.0.r1-27300-WAIPIO.QSSI15.0
+```
+
+find the differences and patch
+```sh
+find-archive-matches.py /stock/copyleft-sources/nagara-2.2.0-rel/copyleft-publications/vendor/qcom/opensource/audio-kernel/ ./ --make-merge-script --merge-script-export-dir /data/nvme/rinigus/lineage/kernel/sony/sm8450-modules/qcom/opensource/audio-kernel/ --diff
+bash merge-script.sh
+```
+
+Similar procedure has to be done with each of the submodules.
+
