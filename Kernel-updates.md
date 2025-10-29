@@ -12,7 +12,7 @@ To merge copyleft sources with git repos, find-archive-matches.py from https://g
 
 Kernel sources merged till copyleft version [64.2.A.2.258](https://github.com/sony-nagara/copyleft-sources/commit/ee0cc11e5482b96a1b9880b8b69ba6721570ae27)
 
-Kernel modules merged till copyleft version [64.2.A.2.235](https://github.com/sony-nagara/copyleft-sources/commit/0414f15234eaef53cebc81bcb5d0b0ca45a83a17)
+Kernel modules merged till copyleft version [64.2.A.2.258](https://github.com/sony-nagara/copyleft-sources/commit/ee0cc11e5482b96a1b9880b8b69ba6721570ae27)
 
 ## Merging kernel source with copyleft
 
