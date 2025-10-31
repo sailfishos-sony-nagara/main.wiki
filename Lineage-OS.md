@@ -3,7 +3,7 @@
 
 These instructions are intended for building Lineage 21 for Nagara. This Lineage 21 port is developed to serve as a base for Sailfish port. 
 
-If you want to extract blobs, use instructions in https://github.com/sailfishos-sony-nagara/main/wiki/Extracting-data-from-stock-ROM first and mount them locally to be able to use in Android build environment. One option is to use scripts for unsin, extracting super partition and mounting it with overlay (scripts folder in [main](https://github.com/sailfishos-sony-nagara/main)).
+Current set of blobs is provided at sony-nagara repository for Lineage. If you want to extract blobs, use instructions in https://github.com/sailfishos-sony-nagara/main/wiki/Extracting-data-from-stock-ROM first and mount them locally to be able to use in Android build environment. One option is to use scripts for unsin, extracting super partition and mounting it with overlay (scripts folder in [main](https://github.com/sailfishos-sony-nagara/main)).
 
 Setup build environment. You can use [Dockerfile](https://github.com/sailfishos-sony-nagara/main/tree/main/android-build) or follow
 https://wiki.lineageos.org/devices/pdx234/build/ instructions. When using Docker file, you could use something similar to
