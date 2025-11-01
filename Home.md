@@ -1,7 +1,7 @@
 Main documents
 
 - Sailfish [Hardware Adaptation Development Kit](https://github.com/sailfishos-sony-nagara/main/wiki/HADK-for-Sony-Nagara-devices)
-- Kernel sources updates described in [separate doc](https://github.com/sailfishos-sony-nagara/main/wiki/Kernel-updates)
+- Kernel sources updates described in a [separate doc](https://github.com/sailfishos-sony-nagara/main/wiki/Kernel-updates)
 - Lineage 21 build instructions at [LOS docs](https://github.com/sailfishos-sony-nagara/main/wiki/Lineage-OS)
 
 See the list of pages in Wiki for other notes.
