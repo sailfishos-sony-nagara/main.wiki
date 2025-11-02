@@ -1,3 +1,6 @@
+## Setting up an Android Build Environment
+
+For building LOS21, you need to setup build environment. One option is to use Podman and docker configuration in https://github.com/sailfishos-sony-nagara/main repository. Procedure is described in [Android build environment using Podman/Docker](https://github.com/sailfishos-sony-nagara/main/wiki/Android-build-environment).
 
 ## Building Lineage
 
