@@ -31,37 +31,7 @@ The `$HOME/nagara/mer` path is where you will install the platform SDK by `sudo 
 
 ## Setting up an Android Build Environment
 
-You could follow Chapter 4 from HADK or use some alternative environment. One option is to use Podman and docker configuration in https://github.com/sailfishos-sony-nagara/main repository. 
-
-To use Podman with the included Dockerfile, proceed as follows:
-- change to `android-build` subfolder of `main` repository
-- rename `.gitconfig.template` to `.gitconfig` and fill-in information
-- build the image: `podman build --no-cache -t android-env .`
-
-After that, you can enter the environment with
-```bash
-podman run --rm -it -v `pwd`:/android android-env:latest
-```
-
-inside your `$ANDROID_ROOT` folder. If using this environment, `$ANDROID_ROOT` will be set to `/android`. To pass 
-HADK related environment variables to podman, write a script or run something like
-```bash
-podman run --rm -it \
-  -v $ANDROID_ROOT:/android \
-  -v $ANDROID_ROOT-userconfig:/root \
-  -v $ANDROID_ROOT_REPO/.repo:/android/.repo \
-  -e DEVICE=$DEVICE -e HABUILD_DEVICE=$HABUILD_DEVICE \
-  -e VENDOR=$VENDOR \
-  -e FAMILY=$FAMILY \
-  -e ANDROID_VERSION_MAJOR=$ANDROID_VERSION_MAJOR \
-  -e HAVERSION=$HAVERSION \
-  -e PORT_ARCH=$PORT_ARCH \
-  -e SAILFISH_BUILD=1 \
-  android-env:latest
-```
-Above, folder `$ANDROID_ROOT-userconfig` should be available and it would keep your last command history. Its also a folder
-that would have to have then your `.gitconfig`.
-
+You could follow Chapter 4 from HADK or use some alternative environment. One option is to use Podman and docker configuration in https://github.com/sailfishos-sony-nagara/main repository. Procedure is described in [Android build environment using Podman/Docker](https://github.com/sailfishos-sony-nagara/main/wiki/Android-build-environment).
 
 ## Setting up sources
 
