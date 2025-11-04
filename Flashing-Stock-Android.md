@@ -1,3 +1,5 @@
+This short document describes how to get back to Sony's stock ROM.
+
 To avoid hard-bricking the device while flashing the phone, we need to
 make sure that the latest version is on the both slots. Otherwise,
 hard bricking can happen as in 
