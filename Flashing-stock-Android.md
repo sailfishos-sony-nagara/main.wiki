@@ -3,11 +3,11 @@ make sure that the latest version is on the both slots. Otherwise,
 hard bricking can happen as in 
 https://github.com/sonyxperiadev/bug_tracker/issues/824 .
 
-To get Stock ROMs, install XperiaFirm. See instructions at https://xperifirm.com :
+To get Stock ROMs, install XperiaFirm. See instructions at https://xdaforums.com/t/tool-xperifirm-xperia-firmware-downloader-v5-8-1.2834142/ :
 
 - install Mono: emerge -av dev-lang/mono
 
-- download executable at https://xperifirm.com
+- download executable at https://xdaforums.com/t/tool-xperifirm-xperia-firmware-downloader-v5-8-1.2834142/
 
 
 With obtained image, this has to be flashed into the both slots with
@@ -42,7 +42,7 @@ Xperia entered bootloop (showed SONY and then rebooted). For flashing:
 
 - After a flash, note the active slot. Switch a slot (from a->b or
   b->a) while keeping device connected:
-  `fastboot --set-active=a/b`
+  `fastboot --set-active=a` (change `a` to `b` to name active slot)
 
 - AS ROOT: Start newflasher again in the folder with ROM
 
