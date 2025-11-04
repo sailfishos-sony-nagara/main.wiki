@@ -1,4 +1,4 @@
-This short document describes how to get back to Sony's stock ROM.
+This short document describes how to get back to Sony's stock ROM. These instructions are assuming that you have Linux PC. For other cases, document has to be updated.
 
 To avoid hard-bricking the device while flashing the phone, we need to
 make sure that the latest version is on the both slots. Otherwise,
