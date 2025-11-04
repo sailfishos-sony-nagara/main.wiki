@@ -1,4 +1,8 @@
-Main documents
+# User guides
+
+- Reverting back to stock Android: [Flashing Stock Android](https://github.com/sailfishos-sony-nagara/main/wiki/Flashing-Stock-Android)
+
+# Developer documents
 
 - Sailfish [Hardware Adaptation Development Kit](https://github.com/sailfishos-sony-nagara/main/wiki/HADK-for-Sony-Nagara-devices)
 - Kernel sources updates described in a [separate doc](https://github.com/sailfishos-sony-nagara/main/wiki/Kernel-updates)
