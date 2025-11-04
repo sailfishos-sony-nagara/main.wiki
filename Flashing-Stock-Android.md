@@ -14,7 +14,9 @@ To get Stock ROMs, install XperiaFirm. See instructions at https://xdaforums.com
 
 With obtained image, this has to be flashed into the both slots with
 newflasher. When having active slot B and flashing only on that,
-Xperia entered bootloop (showed SONY and then rebooted). For flashing:
+Xperia entered bootloop (showed SONY and then rebooted). 
+
+For flashing:
 
 - compile newflasher from sources (Linux) or get executable (not sure
   if they are available).
