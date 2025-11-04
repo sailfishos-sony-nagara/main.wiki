@@ -73,9 +73,9 @@ Boot into recovery and select the option to enter Fastboot or FastbootD. All fla
 1. **Flash LineageOS Recovery**
    
    Run the following command on your PC:
-```bash
+   ```bash
    fastboot flash recovery recovery.img
-```
+   ```
    After flashing, shut down the device and boot into recovery. You should see the LineageOS logo instead of the stock recovery.
 
 2. **Perform Factory Reset**
@@ -85,12 +85,12 @@ Boot into recovery and select the option to enter Fastboot or FastbootD. All fla
 3. **Flash System Partitions**
    
    In recovery, switch to fastbootD mode. Then flash vbmeta with disabled verification:
-```bash
+   ```bash
    fastboot flash --disable-verity --disable-verification vbmeta vbmeta.img
-```
+   ```
    
    Continue flashing all required partitions:
-```bash
+   ```bash
    fastboot flash odm odm.img
    fastboot flash product product.img
    fastboot flash system_ext system_ext.img
@@ -99,9 +99,8 @@ Boot into recovery and select the option to enter Fastboot or FastbootD. All fla
    fastboot flash vendor_dlkm vendor_dlkm.img
    fastboot flash boot boot.img
    fastboot flash vendor_boot vendor_boot.img
-```
-
-Right now we don't flash DTBO as we use the same DTBO as the stock. Later, when switching to source-built DTBO, DTBO will have to be flashed as well.
+   ```
+   Right now we don't flash DTBO as we use the same DTBO as the stock. Later, when switching to source-built DTBO, DTBO will have to be flashed as well.
 
 4. **Reboot**
    
