@@ -1,5 +1,6 @@
 # User guides
 
+- Flashing Lineage OS 21 as a base
 - Reverting back to stock Android: [Flashing Stock Android](https://github.com/sailfishos-sony-nagara/main/wiki/Flashing-Stock-Android)
 
 # Developer documents
