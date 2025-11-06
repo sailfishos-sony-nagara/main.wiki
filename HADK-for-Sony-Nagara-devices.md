@@ -272,59 +272,9 @@ This will fail due to not being `tar.bz2`, but the data for flashing will be the
 
 ## Flashing
 
-To flash, use the "alternative" procedure as described in Sake port:
-
-- Boot into recovery
-- On PC, run `adb root`
-- Check that userdata is /dev/block/sda94: `adb shell ls -l /dev/block/by-name/userdata`
-- If it is, format it: `adb shell mkfs.ext4 /dev/block/sda94`
-- Mount it to `/data`: `adb shell mount -t ext4 /dev/block/sda94 /data`
-- Check that it is mounted: `adb shell df -h`
-- Push your SFOS tar.gz: `adb push sfe-xqct54-5.0.0.62.tar.gz /data/`
-- On device, via adb shell, extract it:
-  ```
-  mkdir -p /data/.stowaways/sailfishos
-  tar --numeric-owner -xvzf /data/sfe-xqct54-5.0.0.62.tar.gz -C /data/.stowaways/sailfishos
-  ```
-- Check that you have files extracted by looking at SFOS root on device: `ls -l /data/.stowaways/sailfishos/`
-- If you want to debug init, on device via adb shell:
-  ```bash
-  cd /data/.stowaways/sailfishos
-  touch init_enter_debug2
-  chroot .
-  /usr/bin/systemctl mask usb-moded
-  ```
-- Close adb shell
-- Unmount /data: `adb shell umount /data`
-- After that, go from recovery directly to fastbootd (select option "Enter fastboot" in recovery menu on device)
-- In fastbootd, flash hybris-boot, dtbo, vendor_boot:
-  ```bash
-  fastboot flash dtbo dtbo.img
-  fastboot flash vendor_boot vendor_boot.img
-  fastboot flash boot hybris-boot.img
-  ```
-- Reboot
+See instructions [here](https://github.com/sailfishos-sony-nagara/main/wiki/Flashing-Sailfish-OS)
 
 ## Troubleshooting notes
-
-### ADB disconnects
-
-If your adb push suddenly disconnects, check whether you also have the following dmesg message
-```
-[  103.478690] dwc3 a600000.dwc3: request 0000000000000000 was not queued to ep0out
-[  103.478750] android_work: sent uevent USB_STATE=DISCONNECTED
-[  103.479553] read descriptors
-[  103.479560] read strings
-[  103.479765] init: processing action (sys.usb.config=adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/system/etc/init/hw/init.rc:210)
-[  103.480069] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/system/etc/init/hw/init.rc:213) took 0ms and failed: symlink() failed: File exists
-[  103.502628] dwc3 a600000.dwc3: Set IRQ thread:irq/338-dwc3 pid:462 to SCHED_NORMAL prio
-```
-
-If you do, you can push the file with throttling it by `pv`:
-
-```bash
-pv -L 5000k sfe-xqct54-5.0.0.62.tar.gz | adb shell 'cat > /data/sfos.tar.gz'
-```
 
 ### DHD tries to add hybris-updater-script
 
