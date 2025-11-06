@@ -222,9 +222,23 @@ rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spe
 After that, add packages to OBS.
 
 
-## Build image
+## Build images
 
-Upload all packages to OBS. After all builds are finished at OBS, build the image using `mic`. This procedure is simplified using the scripts from [main/scripts](https://github.com/sailfishos-sony-nagara/main/tree/main/scripts).
+Images can be built for all supported devices for release or a single device for testing. In the both cases, packages are pulled from OBS. So, upload all packages to OBS. After all builds are finished at OBS, images can be built.
+
+### Building images for release
+
+For release, go to `$ANDROID_ROOT` using your HOST shell and run
+
+```sh
+~/nagara/sfos-dev/main/scripts/create-images.sh --version release --release 5.0.0.62
+```
+
+This will create subfolder with the release version, iterate through supported devices and create corresponding ZIP archives with flashable images.
+
+### Building image for a single device testing
+
+Build the image using `mic`. This procedure is simplified using the scripts from [main/scripts](https://github.com/sailfishos-sony-nagara/main/tree/main/scripts).
 
 Prepare location for images:
 ```bash
