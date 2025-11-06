@@ -1,6 +1,14 @@
 # User guides
 
-- Flashing Lineage OS 21 as a base
+## Installing Sailfish
+
+- Flashing Lineage OS 21 as a base: [instructions](https://github.com/sailfishos-sony-nagara/main/wiki/Flashing-Lineage-OS). This step has to be performed before flashing Sailfish
+- Testing functionality of the device with Lineage OS. Boot into flashed Lineage 21 and check that all works.
+- Flashing Sailfish: [instructions](https://github.com/sailfishos-sony-nagara/main/wiki/Flashing-Sailfish-OS)
+
+
+## Going back to stock
+
 - Reverting back to stock Android: [Flashing Stock Android](https://github.com/sailfishos-sony-nagara/main/wiki/Flashing-Stock-Android)
 
 # Developer documents
