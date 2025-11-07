@@ -27,7 +27,9 @@ This flashing procedure is different from official and other unofficial Sailfish
 
 Boot your device into LineageOS recovery mode.
 
-### 2. Enable Root Access
+### 2. Enable ADB and Root Access
+
+On your device, in recovery mode, enable ADB under Advanced options.
 
 On your PC, enable root ADB access:
 
