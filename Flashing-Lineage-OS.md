@@ -29,7 +29,25 @@ After flashing, reboot to recovery mode. You should see the LineageOS logo inste
    
 In recovery, perform a full factory reset/wipe data.
 
-### 3. Enter fastbootD Mode
+### 3. Ensuring all firmware partitions are consistent
+
+This is taken from Lineage OS guides. The steps below only need to be run once per device.
+
+In some cases, the inactive slot can be unpopulated or contain much older firmware than the active slot, leading to various issues including a potential hard-brick. We can ensure none of that will happen by copying the contents of the active slot to the inactive slot.
+
+To do this, sideload the copy-partitions-20220613-signed.zip package by doing the following:
+
+- Download the copy-partitions-20220613-signed.zip file from [Lineage site](https://mirrorbits.lineageos.org/tools/copy-partitions-20220613-signed.zip).
+- Sideload the copy-partitions-20220613-signed.zip package:
+  * On the device, select "Apply Update", then "Apply from ADB" to begin sideload.
+  * On the host machine, sideload the package using: adb -d sideload copy-partitions-20220613-signed.zip
+info_outline
+
+Note: The copy-partitions script was created by LineageOS developers erfanoabdi and filipepferraz
+
+Now reboot to recovery by tapping "Advanced", then "Reboot to recovery".
+
+### 4. Enter fastbootD Mode
 
 From LineageOS recovery menu, select the option to enter **Fastboot**.
 
@@ -43,7 +61,7 @@ fastboot getvar all
 
 This should return all properties from the device.
 
-### 4. Flash System Partitions
+### 5. Flash System Partitions
    
 With your device in fastbootD mode, run these commands in sequence:
 
@@ -67,7 +85,7 @@ fastboot flash vendor_boot vendor_boot.img
 ```
 **Note:** We currently don't flash DTBO as we use the same DTBO as stock firmware. Later, when switching to source-built DTBO, it will need to be flashed as well.
 
-### 5. Reboot
+### 6. Reboot
 
 After all partitions have been flashed successfully, reboot the device:
 
