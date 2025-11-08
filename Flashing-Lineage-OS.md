@@ -58,7 +58,7 @@ Now reboot to recovery by tapping "Advanced", then "Reboot to recovery".
 
 ### 4. Enter fastbootD Mode
 
-From LineageOS recovery menu, select the option to enter **Fastboot**.
+From LineageOS recovery menu, select the option to enter **Fastboot** in "Advanced".
 
 Your device is now in fastbootD mode. You will see FastbootD displayed on screen.
 
