@@ -56,3 +56,13 @@ You can then copy the `logs/` folder off the device using `scp` or `rsync`, for 
 ```bash
 scp -r defaultuser@<device-ip>:/home/defaultuser/logs .
 ```
+
+## Posting logs
+
+The collected logs may contain private information that should not be posted publicly.
+This can include phone numbers, email addresses, IMEI numbers, device identifiers, and other personal data.
+Before sharing logs, make sure to remove or redact any sensitive information.
+
+If you need to share full logs, please do so **privately** with the port developers.
+Developer contact information can be found by cloning this repository and checking the commit history.
+When reaching out privately, please mention that your message concerns an issue with this port.
