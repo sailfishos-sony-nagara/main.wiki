@@ -96,12 +96,9 @@ fastboot flash vendor_boot vendor_boot.img
 
 ### 6. Reboot
 
-After all partitions have been flashed successfully, reboot the device:
+After all partitions have been flashed successfully, unplug USB and shutdown the device from fastbootD menu.
 
-```bash
-fastboot reboot
-```
-It should boot into LineageOS.
+Power on the device. It should boot into LineageOS.
 
 ### Troubleshooting
 
