@@ -73,13 +73,13 @@ You should see `/data` listed in the output.
 
 ### 5. Transfer Sailfish OS Archive
 
-Push your Sailfish OS tar.gz file to the device:
+Push your Sailfish OS tar.gz file to the device (replace the name of the file based on what is in the archive):
 
 ```bash
-adb push sfe-xqct54-5.0.0.62.tar.gz /data/
+adb push sailfishos-xqct54-release-5.0.0.68.tar.gz /data/
 ```
 
-**Note:** If ADB disconnects during transfer, see the [[Troubleshooting](https://github.com/sailfishos-sony-nagara/main/wiki/_new#adb-disconnects)](#adb-disconnects) section below.
+**Note:** If ADB disconnects during transfer, see the Troubleshooting section below.
 
 ### 6. Extract Sailfish OS
 
