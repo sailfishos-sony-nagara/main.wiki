@@ -18,12 +18,22 @@ This build uses `fastboot` in fastbootD mode for flashing. **You must unlock the
 ## Flashing Steps
 
 ### 1. Flash LineageOS Recovery
-   
+
+Boot into fastboot mode:
+- Switch off the phone
+- Hold VolumeUp and insert USB cable. You should see LED turning blue
+
 Run the following command on your PC:
 ```bash
 fastboot flash recovery recovery.img
 ```
-After flashing, reboot to recovery mode. You should see the LineageOS logo instead of the stock recovery.
+
+After flashing, reboot to recovery mode: 
+```bash
+fastboot reboot recovery
+```
+
+You should see the LineageOS logo instead of the stock recovery.
 
 ### 2. Perform Factory Reset
    
@@ -40,8 +50,7 @@ To do this, sideload the copy-partitions-20220613-signed.zip package by doing th
 - Download the copy-partitions-20220613-signed.zip file from [Lineage site](https://mirrorbits.lineageos.org/tools/copy-partitions-20220613-signed.zip).
 - Sideload the copy-partitions-20220613-signed.zip package:
   * On the device, select "Apply Update", then "Apply from ADB" to begin sideload.
-  * On the host machine, sideload the package using: adb -d sideload copy-partitions-20220613-signed.zip
-info_outline
+  * On the host machine, sideload the package using: `adb -d sideload copy-partitions-20220613-signed.zip`
 
 Note: The copy-partitions script was created by LineageOS developers erfanoabdi and filipepferraz
 
