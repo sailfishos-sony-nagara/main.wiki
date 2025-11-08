@@ -18,7 +18,7 @@ This configuration:
 * Disables message rate limiting (`RateLimitBurst=0`)
 * Limits log disk usage to 250 MB (system) and 50 MB (runtime)
 
-After editing, reboot.
+After editing, **reboot**.
 
 ## Collect Logs
 
