@@ -6,6 +6,10 @@
 - Testing functionality of the device with Lineage OS. Boot into flashed Lineage 21 and check that all works.
 - Flashing Sailfish: [instructions](https://github.com/sailfishos-sony-nagara/main/wiki/Flashing-Sailfish-OS)
 
+## Issues
+
+- File issues in this repository: [issues](https://github.com/sailfishos-sony-nagara/main/issues)
+- Getting logs: [logs](https://github.com/sailfishos-sony-nagara/main/wiki/Getting-logs-on-Sailfish)
 
 ## Going back to stock
 
