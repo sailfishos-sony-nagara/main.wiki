@@ -98,7 +98,7 @@ fastboot flash vendor_boot vendor_boot.img
 
 After all partitions have been flashed successfully, unplug USB and shutdown the device from fastbootD menu.
 
-Power on the device. It should boot into LineageOS.
+Power on the device. It should boot into LineageOS. On the first boot camera may fail, but should work after reboot from Lineage.
 
 ### Troubleshooting
 
