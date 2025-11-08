@@ -134,7 +134,7 @@ On the device, use the recovery menu to select **"Enter fastboot"** to switch to
 fastboot getvar is-userspace
 ```
 
-Should return: `is-userspace: yes`
+Should return: `is-userspace: yes`. You may have to run it as root on PC (sudo).
 
 ### 10. Flash Sailfish OS Images
 
@@ -150,13 +150,9 @@ fastboot flash boot hybris-boot.img
 
 ### 11. Reboot
 
-Reboot the device:
+After all partitions have been flashed successfully, unplug USB and shutdown the device from fastbootD menu.
 
-```bash
-fastboot reboot
-```
-
-Your device should now boot into Sailfish OS. First boot may take several minutes.
+Power on the device. Your device should now boot into Sailfish OS. First boot may take several minutes.
 
 ---
 
