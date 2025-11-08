@@ -68,7 +68,7 @@ Verify you're in fastbootD mode:
 fastboot getvar all
 ```
 
-This should return all properties from the device.
+This should return all properties from the device. It may need `root` permissions on PC.
 
 ### 5. Flash System Partitions
    
