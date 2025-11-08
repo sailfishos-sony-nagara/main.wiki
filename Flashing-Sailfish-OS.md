@@ -9,7 +9,7 @@ Read through all steps carefully before beginning the flashing process. **These 
 - Device can boot into LineageOS recovery
 - ADB and fastboot installed and working on your PC
 - Sailfish OS build files:
-  - `sfe-xqct54-5.0.0.62.tar.gz` (or your specific build version)
+  - `sailfishos-xqct54-release-5.0.0.68.tar.gz` (or your specific build version)
   - `hybris-boot.img`
   - `dtbo.img`
   - `vendor_boot.img`
@@ -93,7 +93,7 @@ Then run these commands on the device:
 
 ```bash
 mkdir -p /data/.stowaways/sailfishos
-tar --numeric-owner -xvzf /data/sfe-xqct54-5.0.0.62.tar.gz -C /data/.stowaways/sailfishos
+tar --numeric-owner -xvzf /data/sailfishos-xqct54-release-5.0.0.68.tar.gz -C /data/.stowaways/sailfishos
 ```
 
 **Verify extraction:**
@@ -141,7 +141,9 @@ Should return: `is-userspace: yes`
 Flash the Sailfish OS boot images in fastbootD mode:
 
 ```bash
-fastboot flash dtbo dtbo.img
+# do not flush dtbo.img - we use stock dtbo
+# fastboot flash dtbo dtbo.img
+
 fastboot flash vendor_boot vendor_boot.img
 fastboot flash boot hybris-boot.img
 ```
