@@ -15,6 +15,10 @@ This build uses `fastboot` in fastbootD mode for flashing. **You must unlock the
 - Stock firmware images (backup, in case of failure)
 - Device charged
 
+## Getting the build
+
+The images of Lineage OS 21 used as a base for this Sailfish OS port are distributed as assets of a dedicated release: [Lineage images](https://github.com/sailfishos-sony-nagara/main/releases/tag/0.1). Get the image for your phone (see [README](https://github.com/sailfishos-sony-nagara/main/blob/main/README.md) for the code names) and proceed with the flashing instructions.
+
 ## Flashing Steps
 
 ### 1. Flash LineageOS Recovery
