@@ -231,7 +231,7 @@ Images can be built for all supported devices for release or a single device for
 For release, go to `$ANDROID_ROOT` using your HOST shell and run
 
 ```sh
-~/nagara/sfos-dev/main/scripts/create-images.sh --version release --release 5.0.0.62
+~/nagara/sfos-dev/main/scripts/create-images.sh --version testing --release 5.0.0.62
 ```
 
 This will create subfolder with the release version, iterate through supported devices and create corresponding ZIP archives with flashable images.
