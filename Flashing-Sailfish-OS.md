@@ -83,13 +83,14 @@ adb push sailfishos-xqct54-release-5.0.0.68.tar.gz /data/
 
 ### 6. Extract Sailfish OS
 
-Open an ADB shell and extract the Sailfish OS files:
+Open an ADB shell:
 
 ```bash
 adb shell
 ```
 
-Then run these commands on the device:
+and extract the Sailfish OS files.
+To do so, run these commands on the device:
 
 ```bash
 mkdir -p /data/.stowaways/sailfishos
