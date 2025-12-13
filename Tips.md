@@ -1,6 +1,6 @@
 ## Double tap
 
-Nagara supports double tap to wake. For that, run on device:
+Double tap to wake is enabled by default now. If you want to change it, install `mcetool` for it. For enabling, run on device:
 
 ```sh
 mcetool -z always
