@@ -45,8 +45,8 @@ If you want to extract blobs, and assuming that they are mounted in `/stock` in 
 Before building, get the patches:
 
 ```
-repopick 423299 423083 410938
-repopick -f 423304 419385
+repopick 423299 423083
+repopick -f 410938 423304 419385
 ```
 
 Then build with
