@@ -10,9 +10,9 @@ To merge copyleft sources with git repos, find-archive-matches.py from https://g
 
 ## Current status
 
-Kernel sources merged till copyleft version [64.2.A.2.258](https://github.com/sony-nagara/copyleft-sources/commit/ee0cc11e5482b96a1b9880b8b69ba6721570ae27)
+Kernel sources merged till copyleft version 64.2.A.2.272
 
-Kernel modules merged till copyleft version [64.2.A.2.258](https://github.com/sony-nagara/copyleft-sources/commit/ee0cc11e5482b96a1b9880b8b69ba6721570ae27)
+Kernel modules merged till copyleft version 64.2.A.2.272
 
 ## Merging kernel source with copyleft
 
@@ -49,4 +49,8 @@ bash merge-script.sh
 ```
 
 Similar procedure has to be done with each of the submodules.
+
+## Notes
+
+- From changes in 64.2.A.2.272, I skipped changes in kernel_platform/msm-kernel/drivers/media/platform/qcom/venus/hfi_venus.c for `venus_sfr_print`. If they are important, I am sure they will get into the code via Lineage. Other changes were in already.
 
