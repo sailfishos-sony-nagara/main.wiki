@@ -63,6 +63,18 @@ where it is assumed that you gave mounted [main](https://github.com/sailfishos-s
 
 See the script [sync-sources.sh](https://github.com/sailfishos-sony-nagara/main/blob/main/scripts/sync-sources.sh) if you want to make the same operations manually.
 
+### Using snapshots
+
+It is possible to tag current configuration using `/main/scripts/create-manifest-snapshot.py` and later reuse them as shown below:
+
+```
+cp /manifest-snapshot/1iv/snapshot.xml .repo/manifests/
+repo init -m snapshot.xml
+/main/scripts/sync-sources.sh 
+```
+
+This can be used with local_manifests.git or without. When using with local manifests, the latest version of the projects defined in the local manifests will be pulled.
+
 ## Build hybris-hal and droidmedia
 
 ```bash
