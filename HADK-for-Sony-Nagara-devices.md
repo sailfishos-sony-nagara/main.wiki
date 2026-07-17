@@ -291,3 +291,34 @@ See instructions [here](https://github.com/sailfishos-sony-nagara/main/wiki/Flas
 ### DHD tries to add hybris-updater-script
 
 Upstream DHD ignores if `installable_zip` is set to zero (see https://github.com/mer-hybris/droid-hal-device/pull/345 for a fix) and tries to add hybris-updater-script. As we miss /boot mount in fstab, hybris-updater-script is not generated (see hybris/hybris-boot/Android.mk). To work around it, when using upstream DHD, run `touch ./out/target/product/pdx223/hybris-updater-script` before packaging Droid HAL.
+
+### Failing boot - connecting via telnet
+
+If boot hangs for one or another reason, it maybe possible to get into the device using telnet. For that, flash hybris recovery instead of boot in fastboot mode (blue led):
+
+```
+fastboot flash boot hybris-recovery.img
+```
+
+When booting the device, connect it via USB to Linux PC. You should observe on PC in dmesg something like
+
+```
+rndis_host 5-5:1.0 usb0: register 'rndis_host' at usb-0000:00:1d.7-5, RNDIS device, 8e:fd:d5:5b:d2:53
+usbcore: registered new interface driver rndis_host
+rndis_host 5-5:1.0 enx8efdd55bd253: renamed from usb0
+```
+
+Then configure your PC connectivity by
+
+```
+ifconfig enx8efdd55bd253 192.168.2.14 netmask 255.255.255.0
+```
+
+After that you should be able to telnet into the phone:
+
+```
+telnet 192.168.2.15 2323
+```
+
+This will allow you to examine what is going on.
+
