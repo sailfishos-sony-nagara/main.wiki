@@ -8,7 +8,7 @@
 
 ## Updates
 
-- See [OTA](https://github.com/sailfishos-sony-nagara/main/wiki/OTA) for update instructions
+- See Sailfish OS [OTA](https://github.com/sailfishos-sony-nagara/main/wiki/OTA) for update instructions
 
 ## Tips
 
