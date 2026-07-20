@@ -49,7 +49,7 @@ The important port repositories are `adaptation-community` and `adaptation-commu
 If `adaptation-community` or `adaptation-community-common` is missing or points to a Jolla store URL, install the `community-adaptation-testing` package for your current Sailfish OS version from OBS. When coming from Sailfish OS 5.0.0.77, download the latest `community-adaptation-testing-*.aarch64.rpm` from:
 
 ```text
-https://repo.sailfishos.org/obs/nemo:/testing:/hw:/sony:/nagara:/5.0/sailfishos_5.0_aarch64/aarch64/
+https://repo.sailfishos.org/obs/nemo:/testing:/hw:/sony:/nagara:/5.0/sailfishos_5.0_aarch64/noarch/
 ```
 
 Then install it on the phone as root:
