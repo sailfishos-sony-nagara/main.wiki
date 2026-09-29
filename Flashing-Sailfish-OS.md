@@ -105,6 +105,13 @@ ls -l /data/.stowaways/sailfishos/
 
 You should see the Sailfish OS root filesystem structure.
 
+### 6.1 (128GB 5IV) Manually adjust encrypted filesystem size
+
+Until a fix is done, this needs to be run on phones with only 128GB:
+```
+sed s/179200/79200/ -iBAK /data/.stowaways/sailfishos/etc/sailfish-device-encryption-community/devices.ini
+```
+
 ### 7. (Optional) Enable Init Debug Mode
 
 If you need to debug the init process, run these commands while still in the ADB shell:
